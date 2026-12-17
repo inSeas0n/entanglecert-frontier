@@ -4,7 +4,7 @@
 
 - Author: Jordan D. Endres (Independent Researcher, ORCID `0009-0007-1081-324X`, https://jordanendres.com)
 - Repository: https://github.com/inSeas0n/entanglecert-frontier
-- License: MIT (code) + CC0-1.0 (Lean proofs, certificates, golden vectors)
+- License: MIT (code) + CC0-1.0 (Lean proofs, certificates, golden vectors) + CC-BY-4.0 (monograph `paper/main.tex`)
 - Track: Constellation `formal / math-crypto-numeric` (0 B GPU; CPU-only exact-Q / Q[i])
 
 ## Key Verified Artifacts

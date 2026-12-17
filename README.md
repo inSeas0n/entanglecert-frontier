@@ -13,7 +13,7 @@
   <img alt="Palomar 5/5 Kernels" src="https://img.shields.io/badge/Palomar-5%2F5%20Kernels-00A859">
   <img alt="Z3 37/37" src="https://img.shields.io/badge/Z3-37%2F37%20SMT-7C3AED">
   <img alt="Parity 44/44" src="https://img.shields.io/badge/Parity-44%2F44%203--Way-0F766E">
-  <img alt="License MIT + CC0" src="https://img.shields.io/badge/License-MIT%20%2B%20CC0--1.0-475569">
+  <img alt="License MIT + CC0 + CC-BY" src="https://img.shields.io/badge/License-MIT%20%2B%20CC0%20%2B%20CC--BY-475569">
   <a href="llms.txt"><img alt="Agents llms.txt" src="https://img.shields.io/badge/Agents-llms.txt-D97706"></a>
 </p>
 
@@ -77,7 +77,7 @@ assert receipt.valid and receipt.outputs["trace"] == "1"
 
 ## License, Citation & Disclosures
 
-Code is licensed under **MIT** ([`LICENSE`](LICENSE)); Lean formalizations, golden vectors, and certificates are dedicated under **CC0-1.0** ([`LICENSE-DATA-CC0`](LICENSE-DATA-CC0)). Citation metadata is provided in [`CITATION.cff`](CITATION.cff), [`.zenodo.json`](.zenodo.json), and [`codemeta.json`](codemeta.json).
+Code is licensed under **MIT** ([`LICENSE`](LICENSE)); Lean formalizations, golden vectors, and certificates under **CC0-1.0** ([`LICENSE-DATA-CC0`](LICENSE-DATA-CC0)); and the standalone technical report and figures ([`main.tex`](paper/main.tex)) under **CC-BY-4.0** ([`LICENSE-DOCS-CC-BY-4.0`](LICENSE-DOCS-CC-BY-4.0)). Citation metadata is provided in [`CITATION.cff`](CITATION.cff), [`.zenodo.json`](.zenodo.json), and [`codemeta.json`](codemeta.json).
 
 AI assistance was provided by **Gemini 4 Neon xHigh** alongside human review and machine verification across Lean 4.37.0, 5 independent Palomar kernels, Z3, and exact-`Q` Python suites.
 

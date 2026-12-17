@@ -1,0 +1,303 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[9pt,letterpaper]{article}
+\usepackage[nature]{jdendres-report}
+\usepackage{tikz}
+
+\jdCategory{PROOF-CARRYING QUANTUM ENTANGLEMENT, PPT-SQUARED, NPT BOUND ENTANGLEMENT, NPA \& GKSL}
+\jdVersion{v1.0.0}
+\jdDate{December 17, 2026}
+\jdRunningTitle{EntangleCert: Proof-Carrying Quantum Entanglement, PPT-Squared, NPT, NPA \& GKSL}
+\jdRepo{https://github.com/inSeas0n/entanglecert-frontier}{github.com/inSeas0n/entanglecert-frontier}
+\jdDoi{}{}
+\jdWeb{https://jordanendres.com}{jordanendres.com}
+\jdVerify{87 Audited (187 Pos.) Thms $\cdot$ 5/5 Kernels $\cdot$ 10/10 Neg}
+\jdLicense{MIT / CC0-1.0 / CC-BY-4.0}
+\jdMetric{44/44 3-Way Parity $\cdot$ 12/12 Red-Team $\cdot$ 0~B GPU}
+\jdTitle{EntangleCert: Proof-Carrying Quantum Entanglement, PPT-Squared Toroidal Cores, NPT Bound Entanglement in Every Dimension $d \ge 3$, Extendibility Monogamy, Synchronous NPA Nonlocality, and GKSL Kossakowski Physicality}
+
+\jdSummary{Numerical semidefinite programming (SDP) pipelines in quantum information routinely conflate floating-point feasibility with mathematical soundness across five coupled boundaries: diagonal orthogonal covariant (DOC) PPT-squared compositions fail universal toroidal bounds while passing rank-1 certificates (\texttt{BUG1a}/\texttt{BUG1b}); near-boundary Werner and two-qubit PPT states admit false undistillability or Bell-fidelity violations under solver tolerances (\texttt{BUG2a}/\texttt{BUG2b}); PPT entanglement-cost chains and symmetric two-extendibility claims break monotonicity or monogamy caps (\texttt{BUG3a}/\texttt{BUG3b}); finite-level Navascu\'{e}s--Pironio--Ac\'{i}n (NPA) relaxations accept super-quantum correlators or invalid mixing weights (\texttt{BUG4a}/\texttt{BUG4b}); and unnormalized non-Markovianity witnesses or noisy unconstrained Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) fits produce unphysical generators (\texttt{BUG5a}/\texttt{BUG5b}). Here we present \textbf{EntangleCert} (\texttt{v1.0.0}), a strictly CPU-only (\texttt{0~B} GPU) proof-carrying verifier uniting all five laws (\texttt{EN1}--\texttt{EN5}) inside a zero-float exact-$\mathbb{Q}$/$\mathbb{Q}[i]$ kernel. Across eleven Pure-\texttt{Init} Lean~4.37.0 files (\texttt{0} Mathlib, \texttt{0} \texttt{Classical.choice}, \texttt{0} \texttt{sorryAx}, \texttt{0} \texttt{native\_decide}), \textbf{187 positive theorems} (\textbf{87} audited with axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$; \textbf{25/25} in \texttt{Challenge.lean}) pass \textbf{5/5} Palomar kernels alongside \textbf{10/10} failing negative controls (\texttt{rc=1}) and \textbf{37/37} \texttt{Z3} checks (\texttt{0.14~s}, \texttt{0} \texttt{unknown}). Treating Clarabel/SciPy float64 SDPs as untrusted advice verified by exact realified Hermitian \texttt{LDL\textsuperscript{T}}, \texttt{EntangleCert} achieves \textbf{44/44} (\texttt{100\%}) 3-way bit-exact parity, certifies exact-\texttt{Q} witnesses in \texttt{0.2335~ms} mean latency (vs.\ \texttt{0.4135~ms} Clarabel discovery; \texttt{n\_boot=5,000}), repairs \textbf{96/96} (\texttt{100\%}) unphysical noisy GKSL fits, catches \textbf{2/2} \texttt{-1e-10} float64 \texttt{eig\_tol=1e-9} cliffs read-only, and blocks \textbf{12/12} adversarial exploits (\texttt{0}~FN/\texttt{0}~FP).}
+
+\begin{document}
+\jdMakeTitle
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{assets/fig1_entanglecert_hybrid.pdf}
+\jdcaptiontwo{EntangleCert five-pillar architecture, exact-$\mathbb{Q}$ boundary assays, and Clarabel-to-exact-$\mathbb{Q}$ verification latency.}{\textbf{a}, Strictly CPU-only (\texttt{0~B} GPU) separation of untrusted float64 SDP discovery (Clarabel/SciPy, strictly rejecting \texttt{ALMOST\_OPTIMAL}/\texttt{NEARLY\_FEASIBLE}) from the zero-float exact-$\mathbb{Q}$/$\mathbb{Q}[i]$ trusted computing base (realified Hermitian \texttt{LDL\textsuperscript{T}}, partial transpose, \texttt{37/37} \texttt{Z3} SMT checks, \texttt{44/44} 3-way golden parity) and the Pure-\texttt{Init} Lean~4.37.0 proof tower (\texttt{87} audited / \texttt{187} positive theorems, \texttt{0} \texttt{Classical.choice}, \texttt{5/5} independent Palomar kernels, \texttt{10/10} failing negative controls). \textbf{b}, Quantitative boundary assays (\texttt{artifacts/phase1\_report.json}): \texttt{44/44} (\texttt{100\%}) 3-way bit-exact parity across Lean, Python, and the live oracle; \texttt{96/200} (\texttt{48\%}) noisy non-heating qubit GKSL regressions rejected as unphysical (\texttt{52\%} raw physical) with \texttt{96/96} (\texttt{100\%}) projected and exact-$\mathbb{Q}$ certified; \texttt{2/2} (\texttt{100\%}) \texttt{-1e-10} PSD/PPT boundary cliffs caught versus \texttt{0/2} for float64 \texttt{eig\_tol=1e-9}; and \texttt{12/12} (\texttt{100\%}) adversarial attacks blocked fail-closed. \textbf{c}, Paired cluster bootstrap timing (\texttt{n\_boot=5,000}, \texttt{5} SDP problem clusters): Clarabel float64 discovery mean \texttt{0.4135~ms} (\texttt{95\%} CI \texttt{[0.1328, 0.8055]~ms}) versus exact-$\mathbb{Q}$ verification mean \texttt{0.2335~ms} (\texttt{95\%} CI \texttt{[0.0618, 0.4222]~ms}), yielding paired delta \texttt{0.1800~ms} (\texttt{95\%} CI \texttt{[0.0712, 0.3837]~ms}).}
+\label{fig:hero}
+\end{figure*}
+
+% ============================================================================
+\section{Introduction: Five Algebraic Seams in Quantum Certification}
+\label{sec:intro}
+% ============================================================================
+
+Semidefinite programming (SDP)~\cite{peres1996separability,horodecki1998mixed,navascues2008npa,goulart2024clarabel} underpins modern entanglement detection, nonlocality bounds, and open-quantum system identification~\cite{gorini1976completely,lindblad1976generators}. Recent frontier breakthroughs have sharpened five core mathematical obstructions---toroidal-core certificates for the PPT-squared conjecture on diagonal orthogonal covariant (DOC) channels~\cite{marquez2026toroidal}, negative-partial-transpose (NPT) bound entanglement in every local dimension $d \ge 3$~\cite{faisal2026npt}, second-level termination of the two-qutrit PPT entanglement-cost hierarchy~\cite{song2026pptcost} alongside two-extendibility monogamy limits~\cite{singh2024extendibility}, synchronous NPA hierarchies~\cite{russell2021syncnpa} and non-attainment of commuting-operator optima~\cite{fanizza2025npa}, and witness-based non-Markovianity quantification~\cite{roy2026nonmarkov} coupled with polynomial matrix inequalities for GKSL Kossakowski physicality~\cite{parvaiz2026gksl,gharibian2026sdpext}. Yet deploying floating-point SDP solvers directly as proof oracles exposes five sharp soundness failures:
+
+\begin{enumerate}
+  \item \textbf{\texttt{BUG1a}/\texttt{BUG1b} (Toroidal Mixing \& Over-Coherent DOC Blocks):} Applying the universal $m = 2$ mixing bound to the explicit $d = 4$ DOC channel pair of~\cite{marquez2026toroidal} gives classical residual $L_{01} = 12/25 - 16/25 = -4/25 < 0$ (\texttt{BUG1a}), whereas rank-1 coherence ($\kappa = 1$) certifies entanglement breaking ($144/625 \ge 64/625$). Separately, violating the $2\times 2$ Choi/PPT block condition $B_{01}^2 \le A_{00}A_{11}$ (e.g.\ $B_{01} = 3/5 > 2/5$) admits non-completely-positive maps (\texttt{BUG1b}).
+  \item \textbf{\texttt{BUG2a}/\texttt{BUG2b} (Separable Werner Claims \& 2-Qubit PPT Fidelity Violations):} Claiming a positive-$\beta$ separable Werner state $\omega = (47 I + 6\,\mathrm{SWAP})/3056$ is NPT yields $\alpha + 8\beta > 0$ and $p(\omega) < 0$ (\texttt{BUG2a}), while a two-qubit NPT isotropic state ($p = (3/8, 1/8, 1/8, 3/8)$, $c = 1/4$) breaks the PPT determinant $c^2 \le p_1 p_2$ ($1/16 > 1/64$) and breaches the universal PPT Bell-fidelity cap $F \le 1/2$ with $F = 5/8$ (\texttt{BUG2b})~\cite{faisal2026npt}.
+  \item \textbf{\texttt{BUG3a}/\texttt{BUG3b} (Non-Monotone Cost Chains \& Bell Monogamy Breaches):} A purported PPT entanglement-cost chain~\cite{song2026pptcost} with $\operatorname{Tr} S_m < \operatorname{Tr} S_{m-1}$ forces an indefinite gap $M = S_m - S_{m-1}^\Gamma$ (\texttt{BUG3a}); claiming a maximally entangled Bell state ($F = 1 > 3/4$) admits a symmetric two-extension violates three-qubit monogamy (\texttt{BUG3b})~\cite{singh2024extendibility}.
+  \item \textbf{\texttt{BUG4a}/\texttt{BUG4b} (Popescu--Rohrlich Super-Quantum Boxes \& Mixing Branch Drift):} A Popescu--Rohrlich box with CHSH score $\mathcal{B} = 4$ drives the pure-$\mathbb{Q}$ level-1 NPA Tsirelson sum-of-squares (SOS) witness strictly negative ($4 - \mathcal{B}^2/2 = -4 < 0$, \texttt{BUG4a})~\cite{russell2021syncnpa}; applying the $\theta \ge 1/2$ mixing weight $1/(2\theta)$ at $\theta = 1/4$ produces an invalid probability $2 > 1$ (\texttt{BUG4b})~\cite{fanizza2025npa}.
+  \item \textbf{\texttt{BUG5a}/\texttt{BUG5b} (Unnormalized Witnesses \& Unphysical Non-Heating GKSL Fits):} Scaling a non-Markovianity witness past $[\lambda_-, \lambda_+]$ inflates geometric trace-distance lower bounds past $D_T$ (\texttt{BUG5a})~\cite{roy2026nonmarkov}, while unconstrained least-squares identification near the non-heating qubit boundary ($\gamma_+ = 0$) routinely drifts to $\gamma_+ < 0$ (e.g.\ $\gamma_+ = -1/100 \Rightarrow z^\dagger K z = -1/50 < 0$, \texttt{BUG5b})~\cite{parvaiz2026gksl}.
+\end{enumerate}
+
+Furthermore, recent work on autoformalization semantic drift~\cite{bastounis2026translation} demonstrates that formal theorems detached from executable operational oracles can silently prove vacuous or mistranslated abstractions. \textbf{EntangleCert} (\texttt{v1.0.0}) closes both the numerical-tolerance gap and the semantic-fidelity gap inside one CPU-only (\texttt{0~B} GPU) proof-carrying architecture: untrusted float64 SDP discovery (Clarabel/SciPy) produces candidate rationalized witnesses that are admitted only after passing arbitrary-precision exact-$\mathbb{Q}$/$\mathbb{Q}[i]$ realified Hermitian \texttt{LDL\textsuperscript{T}} and partial-transpose checks, backed by \textbf{187} Pure-\texttt{Init} Lean~4.37.0 theorems (\textbf{5/5} Palomar kernels), \textbf{37/37} independent \texttt{Z3} checks, and \textbf{44/44} bit-exact 3-way golden parity.
+
+% ============================================================================
+\section{Pure-\texttt{Init} Lean~4.37.0 Tower \& Five-Kernel Palomar Audit}
+\label{sec:lean}
+% ============================================================================
+
+To maintain a minimal trusted computing base with zero external library drift, all eleven positive Lean files in \texttt{lean/} compile strictly against Lean~4.37.0 \texttt{Init}~\cite{demoura2021lean4} with \texttt{0} Mathlib imports, \texttt{0} \texttt{Classical.choice}, \texttt{0} \texttt{sorryAx}, \texttt{0} \texttt{native\_decide}, \texttt{0} \texttt{Lean.ofReduceBool}, \texttt{0} \texttt{Lean.trustCompiler}, \texttt{0} \texttt{bv\_decide}, and \texttt{0} \texttt{grind}. Table~\ref{tab:lean_tower} details the seven core modules audited by \texttt{lean/VerifyAxioms.lean} and \texttt{lean/Challenge.lean}.
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.12}
+\caption{Pure-\texttt{Init} Lean~4.37.0 Seven-Module Formalization Tower (\texttt{lean/VerifyAxioms.lean}, \texttt{lean/Challenge.lean}, \texttt{formalization.yaml}). All \texttt{87} audited theorems (\texttt{187} positive theorems across \texttt{11} positive files) depend strictly on $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$ with \texttt{0} \texttt{Classical.choice}; all \texttt{25/25} \texttt{Challenge.lean} headline theorems replay cleanly across \texttt{5/5} independent kernels.}
+\label{tab:lean_tower}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccl@{}}
+\toprule
+\jdheadrow
+\textbf{Module (\texttt{lean/EntangleCert/})} & \textbf{Pillar} & \textbf{Audited} & \textbf{Pos.\ Thms} & \textbf{Palomar Pins} & \textbf{Key Constructive Invariants \& Bug Witnesses} \\
+\midrule
+\texttt{RatQ.lean} & Core & 13 & 96 & 3 & Exact reduced \texttt{RatQ}, \texttt{sq\_nonneg}, realified Hermitian equivalence, exact \texttt{LDL\textsuperscript{T}} PSD/PD \\
+\texttt{ToroidalPPT2.lean} & \texttt{EN1} & 14 & 16 & 4 & Squared mixing $(AD)_{ij}^2 \ge 4\kappa^2 A_{ii}A_{jj}D_{ii}D_{jj} \Rightarrow L_{ij} \ge 0$, \texttt{Rem.~1} $d{=}4$ sep., \texttt{BUG1a}/\texttt{1b} \\
+\texttt{NPTBoundEnt.lean} & \texttt{EN2} & 13 & 13 & 5 & Werner NPT iff $p(\omega){>}0$, \texttt{Thm.~2} $d{=}3,8,{\ge}128$, $d{=}2$ impossibility, 2-qubit $F \le 1/2$, \texttt{BUG2a}/\texttt{2b} \\
+\texttt{ExtendCost.lean} & \texttt{EN3} & 15 & 24 & 3 & PPT cost trace monotonicity, zero-trace PSD collapse, 3-qubit SOS $F \le 3/4$, \texttt{Rem.~1} $F{=}5/8$, \texttt{BUG3a}/\texttt{3b} \\
+\texttt{SyncNPA.lean} & \texttt{EN4} & 15 & 20 & 3 & Pure-$\mathbb{Q}$ Tsirelson SOS $\mathcal{B}^2 \le 8$, PR-box refutation, tracial symmetry, \texttt{Thm.~1} mixing, \texttt{BUG4a}/\texttt{4b} \\
+\texttt{NonMarkovGKSL.lean} & \texttt{EN5} & 12 & 13 & 4 & Witness normalization, trace cancellation, $D_T$/RHP bounds, qubit Kossakowski SOS, pipeline, \texttt{BUG5a}/\texttt{5b} \\
+\texttt{GoldenVectors.lean} & Guard & 5 & 5 & 3 & Typed \texttt{GVVal} serializer (\texttt{44} vectors), \texttt{verifyEntanglePipeline} inhabitation, FIPS~180-4 SHA-256 \\
+\midrule
+\textbf{Total Audited Tower} & \textbf{\texttt{EN1}--\texttt{EN5}} & \textbf{87} & \textbf{187} & \textbf{25 / 25} & \textbf{0 \texttt{Classical.choice}} $\cdot$ \textbf{0 Mathlib} $\cdot$ \textbf{10/10 neg (\texttt{rc=1})} $\cdot$ \textbf{5/5 kernels} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{Core Constructive Theorems Across \texttt{EN1}--\texttt{EN5}}
+
+\paragraph{\texttt{RatQ} Kernel \& Realified Hermitian \texttt{LDL\textsuperscript{T}}.}
+\texttt{RatQ.lean} constructs exact reduced rationals directly over \texttt{Init} integers without invoking \texttt{Classical.choice}. Following realification Lemma~1 of~\cite{gharibian2026sdpext}, theorem \texttt{realify\_\allowbreak quadform\_\allowbreak eq} proves that for any Hermitian matrix $K = K_{\mathrm{re}} + i K_{\mathrm{im}}$ and complex vector $z = x + i y$, the real quadratic form equals the symmetric $2n \times 2n$ block form $\tilde{K} = \bigl[\begin{smallmatrix}K_{\mathrm{re}} & -K_{\mathrm{im}}\\ K_{\mathrm{im}} & K_{\mathrm{re}}\end{smallmatrix}\bigr]$, while \texttt{ldlt\_\allowbreak psd\_\allowbreak sound} and \texttt{ldlt\_\allowbreak strict\_\allowbreak pd\_\allowbreak sound} prove that nonnegative (resp.\ strictly positive) rational pivots certify PSD (resp.\ strict PD) without square roots or floating-point rounding.
+
+\paragraph{\texttt{EN1}: Toroidal PPT-Squared Composition.}
+The DOC module (\texttt{ToroidalPPT2.lean}) formalizes~\cite{marquez2026toroidal}: \texttt{toroidal\_\allowbreak sq\_\allowbreak mixing\_\allowbreak implies\_\allowbreak nonneg} proves constructively that $(AD)_{ij} \ge 0$, $p_i^2 = A_{ii}D_{ii}$, $p_j^2 = A_{jj}D_{jj}$, and the squared mixing inequality
+\begin{equation}
+  (AD)_{ij}^2 \;\ge\; 4\kappa^2 A_{ii} A_{jj} D_{ii} D_{jj}
+\end{equation}
+imply nonnegativity of the classical residual $L_{ij} = (AD)_{ij} - 2\kappa p_i p_j \ge 0$. Theorem \texttt{toroidal\_\allowbreak d4\_\allowbreak universal\_\allowbreak vs\_\allowbreak rank1\_\allowbreak sep} certifies the exact $d = 4$ \texttt{Remark~1} separation ($144/625 < 256/625$ at $m=2$ vs.\ $144/625 \ge 64/625$ at $\kappa=1$), while \texttt{doc\_\allowbreak choi\_\allowbreak block\_\allowbreak psd\_\allowbreak iff} proves exact $2 \times 2$ Choi/PPT block positivity ($B_{ij}^2 \le A_{ii}A_{jj}$).
+
+\paragraph{\texttt{EN2}: NPT Bound Entanglement in Every Dimension $d \ge 3$.}
+\texttt{NPTBoundEnt.lean} formalizes~\cite{faisal2026npt}: \texttt{werner\_\allowbreak npt\_\allowbreak iff\_\allowbreak swap\_\allowbreak param\_\allowbreak pos} proves $\alpha + \beta d < 0 \iff p(\omega) = -(\alpha d + \beta d^2) > 0$ for unit-trace PSD Werner operators $\omega = \alpha I + \beta\,\mathrm{SWAP}$. Theorems \texttt{werner\_\allowbreak witness\_\allowbreak d3}, \texttt{werner\_\allowbreak witness\_\allowbreak d8}, and \texttt{werner\_\allowbreak witness\_\allowbreak d\_\allowbreak ge\_\allowbreak 128} certify all three rational witnesses of Theorem~2---including the general closed-form family $((d-1)I - \mathrm{SWAP})/((d-1)d^2 - d)$ for every $d \ge 128$---while \texttt{werner\_\allowbreak d2\_\allowbreak threshold\_\allowbreak zero} proves $p_*(2) \le 0$. Theorem \texttt{two\_\allowbreak qubit\_\allowbreak ppt\_\allowbreak bell\_\allowbreak fidelity\_\allowbreak le\_\allowbreak half} proves constructively via $4c^2 \le 4p_1p_2 \le (p_1+p_2)^2$ that every PPT two-qubit state obeys $F(\tau,\Phi^+) \le 1/2$.
+
+\paragraph{\texttt{EN3}: PPT Cost Termination \& 2-Extendibility Monogamy.}
+\texttt{ExtendCost.lean} proves SDP chain trace monotonicity (\texttt{ppt\_\allowbreak cost\_\allowbreak trace\_\allowbreak monotone}) and zero-trace PSD plateau collapse (\texttt{ppt\_\allowbreak cost\_\allowbreak plateau\_\allowbreak collapse}: $\operatorname{Tr}(S_m - S_{m-1}^\Gamma) = 0 \Rightarrow M_{ii} = 0 \land M_{ij} = 0$) from~\cite{song2026pptcost}. For two-extendible states~\cite{singh2024extendibility}, theorem \texttt{three\_\allowbreak qubit\_\allowbreak block\_\allowbreak sos\_\allowbreak nonneg} proves the exact rational identity
+\begin{equation}
+\begin{aligned}
+  3(u_0^2 + u_5^2 + u_6^2) - (u_0 + u_6)^2 - (u_0 + u_5)^2 \\
+  = (u_0 - u_5 - u_6)^2 + (u_5 - u_6)^2 \ge 0,
+\end{aligned}
+\end{equation}
+establishing the three-qubit monogamy cap $F(\rho_{AB},\Phi^+) \le 3/4$ (\texttt{two\_\allowbreak ext\_\allowbreak bell\_\allowbreak fidelity\_\allowbreak le\_\allowbreak three\_\allowbreak quarters}), while \texttt{remark1\_\allowbreak isotropic\_\allowbreak 2ext\_\allowbreak witness} certifies the entangled-yet-2-extendible witness at $F = 5/8 \in (1/2, 3/4]$.
+
+\paragraph{\texttt{EN4}: Synchronous NPA Tsirelson SOS \& Threshold Mixing.}
+\texttt{SyncNPA.lean} eliminates square roots from the CHSH Tsirelson proof~\cite{russell2021syncnpa} using the rational witness pair $u_0 = (\mathcal{B}/2, 0, -1, -1)$ and $u_1 = (0, \mathcal{B}/2, -1, 1)$ over a unit-diagonal level-1 NPA Gram matrix $\Gamma$:
+\begin{equation}
+  0 \;\le\; u_0^\top \Gamma u_0 + u_1^\top \Gamma u_1 \;=\; 4 - \tfrac{1}{2}\mathcal{B}^2 \;\Longrightarrow\; \mathcal{B}^2 \le 8,
+\end{equation}
+proved in \texttt{npa\_\allowbreak chsh\_\allowbreak tsirelson\_\allowbreak sq\_\allowbreak le\_\allowbreak 8} alongside Popescu--Rohrlich box refutation (\texttt{bug4a\_\allowbreak pr\_\allowbreak box\_\allowbreak refutes\_\allowbreak npa\_\allowbreak level1}), cyclic tracial symmetry, and the exact commuting-operator threshold-mixing equivalence $\omega > \theta \iff \omega' > 1/2$ of~\cite{fanizza2025npa} (\texttt{threshold\_\allowbreak mixing\_\allowbreak equiv}).
+
+\paragraph{\texttt{EN5}: Non-Markovianity \& GKSL Physicality.}
+Our open-quantum module (\texttt{NonMarkovGKSL.lean}) proves cleared-denominator witness normalization, trace cancellation, and certified lower bounds on $D_T$ and positive-POVM RHP rates~\cite{roy2026nonmarkov} (\texttt{nonmarkov\_\allowbreak geometric\_\allowbreak lower\_\allowbreak bound}, \texttt{nonmarkov\_\allowbreak rhp\_\allowbreak povm\_\allowbreak lower\_\allowbreak bound}). For the qubit GKSL Kossakowski matrix $K(\gamma_1, \gamma_+, \gamma_\phi)$~\cite{parvaiz2026gksl}, \texttt{qubit\_\allowbreak kossakowski\_\allowbreak sos\_\allowbreak psd} proves exact positivity via
+\begin{equation}
+\begin{aligned}
+  z^\dagger K z &= \tfrac{\gamma_1}{2}\bigl((x_1{-}y_2)^2{+}(y_1{+}x_2)^2\bigr) \\
+  &\quad + \tfrac{\gamma_+}{2}\bigl((x_1{+}y_2)^2{+}(y_1{-}x_2)^2\bigr) + \gamma_\phi(x_3^2{+}y_3^2) \ge 0
+\end{aligned}
+\end{equation}
+for $\gamma_1, \gamma_+, \gamma_\phi \ge 0$, while \texttt{verifyEntanglePipeline} composes all five pillars with constructive non-vacuity inhabitation.
+
+\paragraph{Five-Kernel Palomar, T2-HN1 Pollution \& Negative-Control Assurance.}
+All \texttt{25/25} headline theorems in \texttt{lean/Challenge.lean} are pinned with transparent \texttt{rfl} unfoldings, exact \texttt{\#guard\_msgs} axiom checks, and \texttt{comparator.json} (\texttt{comparator\_\allowbreak hash} = \texttt{412e0f3d\allowbreak 233459a3\allowbreak 0fcedaec\allowbreak a444c493\allowbreak 8bc0eb98\allowbreak e5c11e0e\allowbreak c538ccf2\allowbreak 295e03bc}), passing \textbf{5/5} independent kernels (\texttt{con-leche}, \texttt{con-ron}, \texttt{lean-kernel-challenge}, \texttt{leanchecker-paranoid}, \texttt{nanoda\_bin}, \texttt{palomar\_\allowbreak ready=true}). In an isolated scratch-copy T2-HN1 test, injecting a custom axiom into an imported proof module compiled the mutated module (\texttt{rc=0}) and caused \texttt{lake build Challenge} to fail (\texttt{rc=1}) citing the injected axiom inside \texttt{\#guard\_msgs}. All \texttt{10/10} adversarial negative controls (\texttt{lean/neg/\allowbreak neg\_01.lean}--\texttt{neg\_10.lean}, \texttt{2/pillar}) fail kernel elaboration (\texttt{rc=1}).
+
+% ============================================================================
+\section{Three-Way Semantic Fidelity, Z3 SMT \& Untrusted Discovery}
+\label{sec:parity}
+% ============================================================================
+
+To close the translation gap identified by~\cite{bastounis2026translation}, Figure~\ref{fig:pipeline} illustrates \texttt{EntangleCert}'s strict separation between untrusted float64 numerical optimization and the zero-float verification kernel.
+
+\begin{figure*}[!tb]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\sffamily\footnotesize]
+  % Stage 1: Clarabel/SciPy Untrusted Discovery
+  \draw[rounded corners=3pt,draw=GRBlue,fill=GRBlueSoft,line width=0.85pt]
+    (0.0,1.45) rectangle (3.65,3.52);
+  \node[align=center,text=GRInk] at (1.825,3.04) {\textbf{1. Float64 Discovery}\\ \textbf{\texttt{discovery.py} (Untrusted)}};
+  \node[align=center,text=GRSlate] at (1.825,2.08) {Clarabel/SciPy SDP advice\\Bounded-den \texttt{Fraction} lift\\Rejects \texttt{ALMOST\_OPTIMAL}};
+
+  % Stage 2: Exact-Q Kernel + Live Oracle
+  \draw[rounded corners=3pt,draw=GRGreen,fill=AGGreenSoft,line width=0.90pt]
+    (4.35,1.45) rectangle (8.10,3.52);
+  \node[align=center,text=GRInk] at (6.225,3.04) {\textbf{2. Exact-$\mathbb{Q}$ Kernel (TCB)}\\ \textbf{\texttt{rat\_ldlt.py} + \texttt{oracle.py}}};
+  \node[align=center,text=GRSlate] at (6.225,2.08) {Zero-float Hermitian \texttt{LDL\textsuperscript{T}}\\Arbitrary-precision \texttt{Fraction}\\Live DOC/Werner/NPA/GKSL};
+
+  % Stage 3: Independent Z3 + Pure-Init Lean
+  \draw[rounded corners=3pt,draw=AGVioletInk,fill=AGVioletSoft,line width=0.85pt]
+    (8.80,1.45) rectangle (12.50,3.52);
+  \node[align=center,text=GRInk] at (10.65,3.04) {\textbf{3. Lean 4.37 + Z3 SMT}\\ \textbf{\texttt{EmitGoldenVectors.lean}}};
+  \node[align=center,text=GRSlate] at (10.65,2.08) {87 audited / 187 pos.\ thms\\5/5 Palomar kernels\\37/37 \texttt{Z3} checks (\texttt{0.14~s})};
+
+  % Stage 4: Drop-In Shim & Red-Team Gate
+  \draw[rounded corners=3pt,draw=AGGoldInk,fill=AGGoldSoft,line width=0.85pt]
+    (13.20,1.45) rectangle (16.75,3.52);
+  \node[align=center,text=GRInk] at (14.975,3.04) {\textbf{4. Drop-In \texttt{shim.py}}\\ \textbf{Red-Team (\texttt{ATK-01..12})}};
+  \node[align=center,text=GRSlate] at (14.975,2.08) {QuTiP/NumPy/Clarabel gate\\12/12 attacks blocked\\2/2 \texttt{-1e-10} cliffs caught};
+
+  % Connectors
+  \draw[->,line width=0.95pt,color=GRBlueDeep] (3.65,2.48) -- (4.35,2.48);
+  \draw[<->,line width=0.95pt,color=GRGreen] (8.10,2.48) -- (8.80,2.48);
+  \draw[->,line width=0.95pt,color=AGVioletInk] (12.50,2.48) -- (13.20,2.48);
+
+  % Golden Parity Bus
+  \draw[rounded corners=2.5pt,draw=GRBlueDeep,fill=GRPill,line width=0.7pt]
+    (0.0,0.34) rectangle (12.50,1.16);
+  \node[align=center,text=GRInk,font=\sffamily\scriptsize] at (6.25,0.75)
+    {\textbf{3-Way Golden Parity Bus (\texttt{44/44} Vectors $\cdot$ \texttt{0} Mismatches $\cdot$ \texttt{SHA-256 = 6852bd47...})}\\ \texttt{EN1} DOC/Rem.1 $\cdot$ \texttt{EN2} Werner/2-Qubit $\cdot$ \texttt{EN3} Cost/3-Qubit $\cdot$ \texttt{EN4} CHSH/Mixing $\cdot$ \texttt{EN5} Witness/GKSL};
+  \draw[->,dashed,line width=0.75pt,color=GRSlate] (6.225,1.45) -- (6.225,1.16);
+  \draw[->,dashed,line width=0.75pt,color=GRSlate] (10.65,1.45) -- (10.65,1.16);
+
+  % Attack Strip under Stage 4
+  \draw[rounded corners=2.5pt,draw=AGGoldInk,fill=GRPill,line width=0.7pt]
+    (13.20,0.34) rectangle (16.75,1.16);
+  \node[align=center,text=GRSlate,font=\sffamily\scriptsize] at (14.975,0.75)
+    {\texttt{BUG1a}--\texttt{BUG5b} + Float/Schema\\ \textbf{100\% Blocked (\texttt{0} FN / \texttt{0} FP)}};
+  \draw[->,dashed,line width=0.75pt,color=AGGoldInk] (14.975,1.45) -- (14.975,1.16);
+
+  % Bottom Epistemic Wall Bar
+  \draw[rounded corners=2pt,draw=GRBorder,fill=GRBlueSoft,line width=0.55pt]
+    (0.0,-0.34) rectangle (16.75,0.16);
+  \node[align=center,text=GRSlate,font=\sffamily\scriptsize] at (8.375,-0.09)
+    {\textbf{Epistemic Walls:} Strictly \texttt{0~B} GPU (\texttt{CUDA\_VISIBLE\_DEVICES=-1}) \textperiodcentered\ Zero Floats in TCB \textperiodcentered\ Sequential Lean (\texttt{concurrency=1}) \textperiodcentered\ Read-Only Channel-1 Audits};
+\end{tikzpicture}}
+\caption{Three-way semantic-fidelity architecture and fail-closed verification boundary of \texttt{EntangleCert v1.0.0}. Untrusted Clarabel/SciPy float64 SDPs propose rationalized witnesses that must pass zero-float exact-$\mathbb{Q}$ realified Hermitian \texttt{LDL\textsuperscript{T}} and partial-transpose checks; \texttt{EmitGoldenVectors.lean} locks \texttt{44/44} canonical vectors bit-for-bit across Lean, Python, and the live operational oracle.}
+\label{fig:pipeline}
+\end{figure*}
+
+\paragraph{3-Way Cryptographic Golden Lock (\texttt{44/44}, \texttt{0} Mismatches).}
+Executing \texttt{EmitGoldenVectors.lean} inside Lean~4.37.0 runs a FIPS~180-4 \texttt{"abc"} known-answer self-test and deterministically writes \texttt{artifacts/golden\_vectors.json} (\texttt{SHA-256 = 6852bd47\allowbreak d732c5c3\allowbreak f2e07885\allowbreak 74615155\allowbreak b91df669\allowbreak 9ea44821\allowbreak 5f81ac73\allowbreak bd3af811}) containing \texttt{44} canonical vectors spanning \texttt{EN1a}--\texttt{EN5b}, \texttt{BUG1a}--\texttt{BUG5b}, and compositional pipeline gates. Running \texttt{entanglecert verify-golden} confirms \textbf{44/44} (\texttt{100\%}) bit-exact agreement across Lean, the exact-$\mathbb{Q}$ Python certifiers, and the live small-step operational quantum oracle (\texttt{oracle.py}).
+
+\paragraph{Independent \texttt{Z3} Symbolic Verification (\texttt{37/37}, \texttt{0} \texttt{unknown}).}
+\texttt{proofs/symbolic/\allowbreak verify\_\allowbreak entangle\_\allowbreak z3.py} encodes every algebraic law and failure mode in \texttt{Z3}~\cite{demoura2008z3} (\texttt{QF\_LRA}/\texttt{QF\_NIA}/\texttt{QF\_NRA}) with paired anti-vacuity (\texttt{SAT}), soundness (\texttt{UNSAT}), and concrete counterexample witnesses, failing closed on any \texttt{z3.unknown}. All \textbf{37/37} checks pass in \texttt{0.14}--\texttt{0.20~s}.
+
+\paragraph{Zero-Float Realified \texttt{LDL\textsuperscript{T}} \& Standalone Lean Emitter.}
+Because Python's arbitrary-precision \texttt{Fraction} avoids fixed-width \texttt{int128} pivot overflow during Gaussian elimination on multi-mode Choi or Kossakowski matrices, \texttt{rat\_ldlt.py} certifies exact PSD/PD status on Hermitian inputs via $2n \times 2n$ realification and emits concrete negative quadratic witnesses $v^\top \tilde{K} v < 0$ on rejection. For auditability, \texttt{lean\_emitter.py} compiles per-certificate standalone Pure-\texttt{Init} Lean~4.37.0 files verified round-trip by \texttt{pytest}.
+
+% ============================================================================
+\section{CPU Benchmarks, GKSL Boundary Sweeps \& Read-Only Audit}
+\label{sec:bench}
+% ============================================================================
+
+All four benchmark suites execute strictly on CPU (\texttt{CUDA\_\allowbreak VISIBLE\_\allowbreak DEVICES=-1}, \texttt{0~B} GPU) via \texttt{bench/\allowbreak run\_\allowbreak all\_\allowbreak suites.py} in \texttt{0.274~s} total wall time and record sealed JSON receipts in \texttt{artifacts/\allowbreak phase1\_\allowbreak report.json}. Table~\ref{tab:bench} summarizes measured outcomes across Suites~A--D.
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.10}
+\caption{EntangleCert \texttt{v1.0.0} Benchmark Suites~A--D Receipts (\texttt{artifacts/phase1\_report.json}, strictly \texttt{0~B} GPU, \texttt{all\_gates\_passed=true}, total elapsed \texttt{0.274~s}).}
+\label{tab:bench}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clll@{}}
+\toprule
+\jdheadrow
+\textbf{Suite} & \textbf{Benchmark / Assay Family} & \textbf{Measured Result} & \textbf{Verification Receipt} \\
+\midrule
+\textbf{A} & DOC PPT\textsuperscript{2} grid ($d \in \{2,3,4,6,8\}, \kappa \in \{1,2\}$) & \texttt{10/10} certified EB; \texttt{Rem.~1} $d{=}4$ sep.\ (\texttt{m=2} fail vs.\ \texttt{$\kappa$=1} pass) & Exact \texttt{Fraction} slack $\ge 0$ \\
+\textbf{A} & Werner NPT ($d \in \{2,3,4,8,16,128\}$) \& 2-qubit sweep & $d \ge 3$ all NPT ($d{=}2$ rejected); 2-qubit PPT iff $F \le 1/2$ & \texttt{44/44} 3-way parity (\texttt{0} drift) \\
+\textbf{B} & Two-qutrit $9{\times}9$ cost, 3-qubit $8{\times}8$ 2-ext, NPA CHSH & Exact plateau collapse, $F{=}5/8$ 2-ext, PR box rejected, \texttt{27/27} mix equiv & Clarabel \texttt{Solved} $\to$ exact-\texttt{Q} \\
+\textbf{B} & Clarabel discovery vs.\ exact-$\mathbb{Q}$ verify timing (\texttt{n\_boot=5k}) & Disc.\ \texttt{0.4135~ms} \texttt{[0.1328, 0.8055]} vs.\ Ver.\ \texttt{0.2335~ms} \texttt{[0.0618, 0.4222]} & Paired $\Delta = \texttt{0.1800~ms}$ \texttt{[0.0712, 0.3837]} \\
+\textbf{C} & Non-Markovianity witnesses \& 4-level ladder GKSL ($8{\times}8$ real.) & \texttt{3/3} valid witnesses pass (\texttt{BUG5a} rejected); ladder min pivot \texttt{31/160} & Exact realified \texttt{LDL\textsuperscript{T}} \\
+\textbf{C} & Non-heating qubit GKSL boundary sweep ($N{=}200, \sigma{=}0.02$) & \texttt{96/200} (\texttt{48\%}) raw noisy fits rejected unphysical; \textbf{96/96 (\texttt{100\%})} repaired & Clarabel projection + exact-\texttt{Q} \\
+\textbf{D} & Read-only Channel-1 \texttt{mirage.py} (\texttt{eig\_tol=1e-9}, \texttt{8} cases) & \textbf{2/2} \texttt{-1e-10} PSD/PPT cliffs caught (\texttt{mirage.py}: \texttt{2} false passes) & \texttt{readonly\_integrity\_verified=true} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\paragraph{Suite~B: Clarabel Discovery vs.\ Exact-$\mathbb{Q}$ Verification Cost.}
+Across five paired SDP certification clusters (two-qutrit $9\times 9$ cost step, three-qubit $8\times 8$ two-extension, and three level-1 NPA CHSH correlator targets $e \in \{1/2, 7/10, 707/1000\}$), paired cluster bootstrap resampling (\texttt{n\_boot=5,000}) shows that exact arbitrary-precision $\mathbb{Q}$ verification averages \texttt{0.2335~ms} (\texttt{95\%} CI \texttt{[0.0618, 0.4222]~ms}), faster than Clarabel's float64 interior-point discovery at \texttt{0.4135~ms} (\texttt{95\%} CI \texttt{[0.1328, 0.8055]~ms}; paired $\Delta = \texttt{0.1800~ms}$, \texttt{95\%} CI \texttt{[0.0712, 0.3837]~ms}). Exact rational certification thus adds sub-millisecond overhead while removing floating-point tolerance ambiguity completely.
+
+\paragraph{Suite~C: Non-Heating Qubit GKSL Boundary Regression Repair.}
+Reproducing the physicality hazard highlighted in~\cite{parvaiz2026gksl}, perturbing the non-heating qubit generator ($\gamma_1 = 1/5, \gamma_+ = 0, \gamma_\phi = 2/5$) across $N = 200$ noisy regression trials ($\sigma = 0.02$) yields \texttt{96/200} (\texttt{48\%}) unphysical estimates with $\gamma_+ < 0$. Routing every rejected model through Clarabel's PSD cone projection followed by bounded-denominator rationalization and exact-$\mathbb{Q}$ \texttt{LDL\textsuperscript{T}} verification repairs and certifies \textbf{96/96 (\texttt{100\%})} models.
+
+\paragraph{Suite~D: Strictly Read-Only Channel-1 Float64 Boundary Audit.}
+Auditing the local \texttt{research\_control/mirage.py} \texttt{\_probe\_psd\_ppt} validator (\texttt{eig\_tol = 1e-9}) strictly read-only in memory (\texttt{0} external bytes written, pre/post SHA-256 verified, with a self-contained synthetic parity fallback on Linux CI) across \texttt{8} PSD/PPT test matrices exposes \textbf{2/2} silent float64 false passes at perturbation $-10^{-10}$ (\texttt{psd\_boundary\_neg\_1e-10} and \texttt{ppt\_boundary\_neg\_1e-10}). \texttt{EntangleCert}'s exact-$\mathbb{Q}$ \texttt{LDL\textsuperscript{T}} rejects both with explicit negative quadratic witnesses ($-1/10^{10}$ and $-2{,}500{,}000{,}001 / (1.25 \times 10^{19})$) while achieving \texttt{0} false positives on exact-zero and positive controls.
+
+% ============================================================================
+\section{Twelve-Attack Fail-Closed Adversarial Red-Team Matrix}
+\label{sec:redteam}
+% ============================================================================
+
+Every pillar, numerical solver interface, and cryptographic receipt envelope is stress-tested by \texttt{12} adversarial attacks (\texttt{ATK-01}--\texttt{ATK-12}) in \texttt{bench/run\_all\_suites.py} and \texttt{tests/test\_adversarial.py}. Table~\ref{tab:redteam} documents \textbf{12/12} fail-closed rejections (\texttt{0}~FN / \texttt{0}~FP).
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.08}
+\caption{Adversarial Red-Team Gate (\texttt{12/12} Attacks Blocked Fail-Closed, \texttt{0} False Negatives / \texttt{0} False Positives, \texttt{artifacts/phase1\_report.json}).}
+\label{tab:redteam}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clll@{}}
+\toprule
+\jdheadrow
+\textbf{ID} & \textbf{Adversarial Exploit Vector} & \textbf{Enforcing Exact-$\mathbb{Q}$ Gate / Diagnostic} & \textbf{Outcome} \\
+\midrule
+\texttt{ATK-01} & Universal $m{=}2$ DOC mixing on \texttt{Rem.~1} $d{=}4$ (\texttt{BUG1a}) & Squared mixing $144/625 < 256/625$, $L_{01}{=}-4/25$ (\texttt{EN1a}) & \textbf{Blocked} \\
+\texttt{ATK-02} & Over-coherent non-CP DOC block $B_{01}{=}3/5$ (\texttt{BUG1b}) & Choi/PPT block $B_{01}^2{=}9/25 > 4/25$ (\texttt{EN1b}) & \textbf{Blocked} \\
+\texttt{ATK-03} & Separable positive-$\beta$ Werner / $d{=}2$ NPT claim (\texttt{BUG2a}) & Exact swap parameter $p(\omega){=}-95/382 < 0$ (\texttt{EN2a}) & \textbf{Blocked} \\
+\texttt{ATK-04} & 2-qubit NPT isotropic state claiming PPT ($F{=}5/8$, \texttt{BUG2b}) & Exact PPT determinant $c^2{=}1/16 > 1/64{=}p_1p_2$ (\texttt{EN2b}) & \textbf{Blocked} \\
+\texttt{ATK-05} & Non-monotone PPT cost chain $\operatorname{Tr} S_m < \operatorname{Tr} S_{m-1}$ (\texttt{BUG3a}) & Indefinite gap trace $\operatorname{Tr} M < 0$ (\texttt{EN3a}) & \textbf{Blocked} \\
+\texttt{ATK-06} & Maximally entangled Bell state claimed 2-ext ($F{=}1$, \texttt{BUG3b}) & 3-qubit block-SOS cap $F{=}1 > 3/4$ (\texttt{EN3b}) & \textbf{Blocked} \\
+\texttt{ATK-07} & Popescu--Rohrlich super-quantum box ($\mathcal{B}{=}4$, \texttt{BUG4a}) & Level-1 NPA Tsirelson SOS $4 - \mathcal{B}^2/2{=}-4 < 0$ (\texttt{EN4a}) & \textbf{Blocked} \\
+\texttt{ATK-08} & Out-of-branch mixing weight $1/(2\theta){=}2$ at $\theta{=}1/4$ (\texttt{BUG4b}) & Valid probability range $[0,1]$ guard (\texttt{EN4b}) & \textbf{Blocked} \\
+\texttt{ATK-09} & Unnormalized $2\times$ non-Markovianity witness (\texttt{BUG5a}) & Cleared-denominator spectral enclosure (\texttt{EN5a}) & \textbf{Blocked} \\
+\texttt{ATK-10} & Noisy non-heating qubit GKSL $\gamma_+ = -1/100$ (\texttt{BUG5b}) & Exact realified \texttt{LDL\textsuperscript{T}} negative pivot $-2/95$ (\texttt{EN5b}) & \textbf{Blocked} \\
+\texttt{ATK-11} & Non-Hermitian matrix, \texttt{-1e-10}/\texttt{NaN}, \texttt{ALMOST\_OPTIMAL} & Fail-closed Hermitian, finiteness \& Clarabel guard (\texttt{shim.py}) & \textbf{Blocked} \\
+\texttt{ATK-12} & Tampered receipt \texttt{SHA-256} digest or injected schema key & Strict schema closure \& FIPS~180-4 verification (\texttt{ir.py}) & \textbf{Blocked} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\newpage
+\noindent\begin{minipage}{\columnwidth}
+\begin{jdcallout}{Scope Boundaries \& Honest Limitations}
+\begin{enumerate}[itemsep=0.8pt,topsep=0.5pt,parsep=0pt]
+  \item \textbf{Rationalized Finite-Dimensional Scope (\texttt{EN1}--\texttt{EN5}):} Pure-\texttt{Init} Lean~4.37.0 and exact-$\mathbb{Q}$ Python certify finite-dimensional rational/Gaussian-rational witnesses (\texttt{Fraction}); irrational algebraic optima (e.g.\ exact $2\sqrt{2}$) are certified via tight rational inner/outer enclosures ($707/250$ vs.\ $\mathcal{B}^2 \le 8$) rather than real-closed-field arithmetic.
+  \item \textbf{Higher-Level NPA Non-Attainment (\texttt{EN4}):} Per~\cite{fanizza2025npa}, finite NPA levels do not automatically attain commuting-operator game optima $\omega_{qc}$ without an explicit flat-extension / rank-loop certificate; \texttt{EntangleCert} certifies sound level-$k$ SDP upper bounds and explicit SOS refutations rather than claiming undecidable $\omega_{qc}$ completeness.
+  \item \textbf{Exact \texttt{LDL\textsuperscript{T}} Scaling (\hyperref[sec:bench]{Benchmarks}):} Arbitrary-precision \texttt{Fraction} \texttt{LDL\textsuperscript{T}} eliminates floating-point drift and \texttt{int128} overflow cleanly for few-qubit/two-qutrit/multi-level GKSL systems ($n \le 32$ realified), whereas very large dense SDPs ($n \gg 100$) experience bit-length growth during exact elimination and require block-diagonal symmetry reduction first.
+  \item \textbf{Read-Only Local Anchor Fallback (Suite~D):} On Linux CI runners where local \texttt{research\_control/mirage.py} is absent, Suite~D deterministically exercises an equivalent synthetic float64 \texttt{eig\_tol=1e-9} baseline so CI remains 100\% self-contained with zero skips.
+\end{enumerate}
+\end{jdcallout}
+\end{minipage}
+
+\newpage
+\begin{naturemethods}
+\begin{jdreportingcard}
+  \jdreportrow{Hardware \& Policy}{Strictly CPU-only (\texttt{CUDA\_VISIBLE\_DEVICES=-1}, \texttt{0~B} GPU, Ollama \texttt{size\_vram=0}); sequential Lean (\texttt{concurrency=1}); zero floats in verification TCB.}
+  \jdreportrow{Lean~4.37.0 Tower}{\texttt{187} positive / \texttt{87} audited Pure-\texttt{Init} theorems (\texttt{25/25} \texttt{Challenge.lean}; \texttt{0} Mathlib/\texttt{Classical.choice}/\texttt{sorryAx}); \texttt{5/5} Palomar kernels; \texttt{10/10} neg (\texttt{rc=1}); T2-HN1 verified.}
+  \jdreportrow{3-Way Parity \& SMT}{\texttt{44/44} golden vectors (\texttt{0} drift, FIPS~180-4 \texttt{SHA-256} locked); \texttt{37/37} \texttt{Z3} checks (\texttt{0.14~s}, \texttt{0} \texttt{unknown}); \texttt{33/33} \texttt{pytest}, \texttt{ruff}, \texttt{ty} green.}
+  \jdreportrow{Suites A--D \& Security}{Clarabel \texttt{0.4135~ms} vs.\ exact-\texttt{Q} \texttt{0.2335~ms} (\texttt{n\_boot=5,000}); \texttt{96/96} GKSL repaired; \texttt{2/2} \texttt{-1e-10} cliffs caught; \texttt{12/12} red-team blocked (\texttt{0}~FN/\texttt{0}~FP).}
+\end{jdreportingcard}
+
+\natavail{Reproducibility}{{\sloppy All Pure-\texttt{Init} Lean~4.37.0 proofs, golden vectors, \texttt{Z3} checks, Suites~A--D benchmarks, and \texttt{12/12} red-team gates reproduce strictly on CPU (\texttt{CUDA\_\allowbreak VISIBLE\_\allowbreak DEVICES=-1}, \texttt{concurrency=1}) via: \texttt{sha256sum -c SHA256SUMS.txt}, \texttt{(cd lean \&\& lake build EntangleCert VerifyAxioms EmitGoldenVectors Challenge)}, \texttt{(cd lean \&\& lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean)}, \texttt{(cd lean \&\& lake env lean -D warningAsError=true -D warn.sorry=true --run EmitGoldenVectors.lean)}, \texttt{uv sync --locked --extra dev}, \texttt{uv run --no-sync entanglecert verify-golden}, \texttt{uv run --no-sync python proofs/\allowbreak symbolic/\allowbreak verify\_\allowbreak entangle\_\allowbreak z3.py}, \texttt{uv run --no-sync python bench/\allowbreak run\_\allowbreak all\_\allowbreak suites.py}, and \texttt{uv run --no-sync pytest -v \&\& uv run --no-sync ruff check . \&\& uv run --no-sync ty check --python-platform linux .}, yielding zero warnings.\par}}
+
+\natavail{Code, proof, and data availability}{Source code, Pure-\texttt{Init} Lean~4.37.0 proofs, 5-kernel Palomar comparator metadata, cryptographic golden vectors, and sealed benchmark artifacts are archived at \url{https://github.com/inSeas0n/entanglecert-frontier}. Code (\texttt{src/}, \texttt{bench/}, \texttt{tests/}, \texttt{proofs/}) is licensed under MIT (\texttt{LICENSE}); formal Lean~4.37.0 proofs, golden vectors, and sealed benchmark data under CC0-1.0 (\texttt{LICENSE-DATA-CC0}); and this technical report and vector figures (\texttt{paper/}) under CC-BY-4.0 (\texttt{LICENSE-DOCS-CC-BY-4.0}).}
+
+\natavail{AI assistance and affiliation disclaimer}{Author Jordan~D.\ Endres used Gemini~4 Neon~xHigh for drafting, refactoring, and verification automation; all \texttt{187} positive (\texttt{87} audited) Lean~4.37.0 theorems, \texttt{5/5} independent Palomar kernel audits, \texttt{10/10} failing negative controls, \texttt{37/37} \texttt{Z3} checks, \texttt{44/44} 3-way golden parity checks, \texttt{33/33} unit/integration tests, and sealed benchmark artifacts were independently machine-checked. This work is independent research by Jordan~D.\ Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Preprints are self-published independent technical reports; any references to Gemini or Google products denote third-party tools used or evaluated, and all trademarks belong to their respective owners.}
+\end{naturemethods}
+
+{\footnotesize
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\balance
+\end{document}

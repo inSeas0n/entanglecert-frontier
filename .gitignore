@@ -8,5 +8,12 @@ dist/
 build/
 *.egg-info/
 lean/.lake/
+paper/*.pdf
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.toc
 .DS_Store
 Thumbs.db
