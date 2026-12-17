@@ -12,7 +12,7 @@
   <img alt="Lean 4.37.0 Pure-Init" src="https://img.shields.io/badge/Lean-4.37.0%20Pure--Init-1A73E8">
   <img alt="Palomar 5/5 Kernels" src="https://img.shields.io/badge/Palomar-5%2F5%20Kernels-00A859">
   <img alt="Z3 37/37" src="https://img.shields.io/badge/Z3-37%2F37%20SMT-7C3AED">
-  <img alt="Parity 44/44" src="https://img.shields.io/badge/Parity-44%2F44%203--Way-0F766E">
+  <a href="https://doi.org/10.5281/zenodo.25338157"><img alt="DOI 10.5281/zenodo.25338157" src="https://zenodo.org/badge/DOI/10.5281/zenodo.25338157.svg"></a>
   <img alt="License MIT + CC0 + CC-BY" src="https://img.shields.io/badge/License-MIT%20%2B%20CC0%20%2B%20CC--BY-475569">
   <a href="llms.txt"><img alt="Agents llms.txt" src="https://img.shields.io/badge/Agents-llms.txt-D97706"></a>
 </p>
@@ -77,7 +77,7 @@ assert receipt.valid and receipt.outputs["trace"] == "1"
 
 ## License, Citation & Disclosures
 
-Code is licensed under **MIT** ([`LICENSE`](LICENSE)); Lean formalizations, golden vectors, and certificates under **CC0-1.0** ([`LICENSE-DATA-CC0`](LICENSE-DATA-CC0)); and the standalone technical report and figures ([`main.tex`](paper/main.tex)) under **CC-BY-4.0** ([`LICENSE-DOCS-CC-BY-4.0`](LICENSE-DOCS-CC-BY-4.0)). Citation metadata is provided in [`CITATION.cff`](CITATION.cff), [`.zenodo.json`](.zenodo.json), and [`codemeta.json`](codemeta.json).
+Code is licensed under **MIT** ([`LICENSE`](LICENSE)); Lean formalizations, golden vectors, and certificates under **CC0-1.0** ([`LICENSE-DATA-CC0`](LICENSE-DATA-CC0)); and the standalone technical report and figures ([`main.tex`](paper/main.tex)) under **CC-BY-4.0** ([`LICENSE-DOCS-CC-BY-4.0`](LICENSE-DOCS-CC-BY-4.0)). Archived on Zenodo under v1.0.0 DOI [`10.5281/zenodo.25338157`](https://doi.org/10.5281/zenodo.25338157) (concept DOI [`10.5281/zenodo.25338155`](https://doi.org/10.5281/zenodo.25338155)); machine-readable metadata in [`CITATION.cff`](CITATION.cff), [`.zenodo.json`](.zenodo.json), and [`codemeta.json`](codemeta.json).
 
 AI assistance was provided by **Gemini 4 Neon xHigh** alongside human review and machine verification across Lean 4.37.0, 5 independent Palomar kernels, Z3, and exact-`Q` Python suites.
 

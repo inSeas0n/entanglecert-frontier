@@ -2,8 +2,16 @@ cff-version: 1.2.0
 message: "If you use EntangleCert, please cite this software and formalization."
 type: software
 title: "EntangleCert: Proof-Carrying Quantum Entanglement, PPT-Squared Toroidal Cores, NPT Bound Entanglement, Extendibility Monogamy, Synchronous NPA, and GKSL Physicality"
-version: 1.0.0
+version: "1.0.0"
 date-released: "2026-12-17"
+doi: "10.5281/zenodo.25338157"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25338157"
+    description: "Zenodo archival DOI for v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25338155"
+    description: "Zenodo concept DOI representing all versions (latest release)"
 license:
   - MIT
   - CC0-1.0
