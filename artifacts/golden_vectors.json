@@ -1,0 +1,447 @@
+{
+  "schema": "entanglecert-golden-vectors-v1",
+  "toolchain": "leanprover/lean4:v4.37.0",
+  "vector_count": 44,
+  "vectors": [
+    {
+      "id": "GV-01",
+      "pillar": "EN1a",
+      "kind": "positive",
+      "description": "Remark 1 d=4 rank-1 kappa=1 passes (L_01 = 4/25 >= 0)",
+      "expected_valid": true,
+      "lean_verdict": true,
+      "inputs": {"ad_ij": "12/25", "a_ii": "2/5", "a_jj": "2/5", "d_ii": "2/5", "d_jj": "2/5", "p_i": "2/5", "p_j": "2/5", "b_ij": "2/5", "kappa": "1"},
+      "outputs": {"toroidal_residual": "4/25", "sq_lhs": "144/625", "sq_rhs": "64/625", "choi_det": "0"}
+    },
+    {
+      "id": "GV-02",
+      "pillar": "EN1b",
+      "kind": "bug_witness",
+      "description": "BUG1a: Remark 1 d=4 fails universal m=2 (L_01 = -4/25 < 0)",
+      "expected_valid": false,
+      "lean_verdict": false,
+      "inputs": {"ad_ij": "12/25", "a_ii": "2/5", "a_jj": "2/5", "d_ii": "2/5", "d_jj": "2/5", "p_i": "2/5", "p_j": "2/5", "b_ij": "2/5", "kappa": "2"},
+      "outputs": {"toroidal_residual": "-4/25", "sq_lhs": "144/625", "sq_rhs": "256/625", "choi_det": "0"}
+    },
+    {
+      "id": "GV-03",
+      "pillar": "EN1b",
+      "kind": "bug_witness",
+      "description": "BUG1b: Over-coherent B_01=3/5 breaks Choi/PPT PSD (det = -1/5 < 0)",
+      "expected_valid": false,
+      "lean_verdict": false,
+      "inputs": {"ad_ij": "12/25", "a_ii": "2/5", "a_jj": "2/5", "d_ii": "2/5", "d_jj": "2/5", "p_i": "2/5", "p_j": "2/5", "b_ij": "3/5", "kappa": "1"},
+      "outputs": {"toroidal_residual": "4/25", "sq_lhs": "144/625", "sq_rhs": "64/625", "choi_det": "-1/5"}
+    },
+    {
+      "id": "GV-04",
+      "pillar": "EN1a",
+      "kind": "boundary",
+      "description": "Exact boundary L_ij = 0 with AD_ij = 2*kappa*p_i*p_j = 1/2",
+      "expected_valid": true,
+      "lean_verdict": true,
+      "inputs": {"ad_ij": "1/2", "a_ii": "1/2", "a_jj": "1/2", "d_ii": "1/2", "d_jj": "1/2", "p_i": "1/2", "p_j": "1/2", "b_ij": "1/2", "kappa": "1"},
+      "outputs": {"toroidal_residual": "0", "sq_lhs": "1/4", "sq_rhs": "1/4", "choi_det": "0"}
+    },
+    {
+      "id": "GV-05",
+      "pillar": "EN1a",
+      "kind": "positive",
+      "description": "Depolarizing d=2 toroidal pair passes universal m=2 (AD=1/2, p=1/4)",
+      "expected_valid": true,
+      "lean_verdict": true,
+      "inputs": {"ad_ij": "1/2", "a_ii": "1/4", "a_jj": "1/4", "d_ii": "1/4", "d_jj": "1/4", "p_i": "1/4", "p_j": "1/4", "b_ij": "1/8", "kappa": "2"},
+      "outputs": {"toroidal_residual": "1/4", "sq_lhs": "1/4", "sq_rhs": "1/16", "choi_det": "3/64"}
+    },
+    {
+      "id": "GV-06",
+      "pillar": "EN1a",
+      "kind": "positive",
+      "description": "Asymmetric diagonal toroidal pair (a_ii=1/2, d_ii=1/8, p_i=1/4; a_jj=1/3, d_jj=1/3, p_j=1/3)",
+      "expected_valid": true,
+      "lean_verdict": true,
+      "inputs": {"ad_ij": "1/3", "a_ii": "1/2", "a_jj": "1/3", "d_ii": "1/8", "d_jj": "1/3", "p_i": "1/4", "p_j": "1/3", "b_ij": "1/4", "kappa": "1"},
+      "outputs": {"toroidal_residual": "1/6", "sq_lhs": "1/9", "sq_rhs": "1/36", "choi_det": "5/48"}
+    },
+    {
+      "id": "GV-07",
+      "pillar": "EN1a",
+      "kind": "negative",
+      "description": "Tight below-boundary AD_ij = 49/100 < 1/2 fails kappa=1",
+      "expected_valid": false,
+      "lean_verdict": false,
+      "inputs": {"ad_ij": "49/100", "a_ii": "1/2", "a_jj": "1/2", "d_ii": "1/2", "d_jj": "1/2", "p_i": "1/2", "p_j": "1/2", "b_ij": "1/4", "kappa": "1"},
+      "outputs": {"toroidal_residual": "-1/100", "sq_lhs": "2401/10000", "sq_rhs": "1/4", "choi_det": "3/16"}
+    },
+    {
+      "id": "GV-08",
+      "pillar": "EN1b",
+      "kind": "boundary",
+      "description": "Zero coherence B_ij = 0 on boundary Choi/PPT block",
+      "expected_valid": true,
+      "lean_verdict": true,
+      "inputs": {"ad_ij": "1/2", "a_ii": "1/3", "a_jj": "1/3", "d_ii": "1/3", "d_jj": "1/3", "p_i": "1/3", "p_j": "1/3", "b_ij": "0", "kappa": "3/2"},
+      "outputs": {"toroidal_residual": "1/6", "sq_lhs": "1/4", "sq_rhs": "1/9", "choi_det": "1/9"}
+    },
+    {
+      "id": "GV-09",
+      "pillar": "EN2a",
+      "kind": "positive",
+      "description": "Werner d=3 Theorem 2 witness (2I - SWAP)/15 (p = 1/5 > 0)",
+      "expected_valid": true,
+      "lean_verdict": true,
+      "inputs": {"d": "3", "alpha": "2/15", "beta": "-1/15"},
+      "outputs": {"trace": "1", "lam_sym": "1/15", "lam_anti": "1/5", "pt_phi_eig": "-1/15", "swap_param": "1/5"}
+    },
+    {
+      "id": "GV-10",
+      "pillar": "EN2a",
+      "kind": "positive",
+      "description": "Werner d=4 NPT witness (3I - SWAP)/44",
+      "expected_valid": true,
+      "lean_verdict": true,
+      "inputs": {"d": "4", "alpha": "3/44", "beta": "-1/44"},
+      "outputs": {"trace": "1", "lam_sym": "1/22", "lam_anti": "1/11", "pt_phi_eig": "-1/44", "swap_param": "1/11"}
+    },
+    {
+      "id": "GV-11",
+      "pillar": "EN2a",
+      "kind": "positive",
+      "description": "Werner d=8 Theorem 2 witness (47I - 6SWAP)/2960",
+      "expected_valid": true,
+      "lean_verdict": true,
+      "inputs": {"d": "8", "alpha": "47/2960", "beta": "-3/1480"},
+      "outputs": {"trace": "1", "lam_sym": "41/2960", "lam_anti": "53/2960", "pt_phi_eig": "-1/2960", "swap_param": "1/370"}
+    },
+    {
+      "id": "GV-12",
+      "pillar": "EN2a",
+      "kind": "positive",
+      "description": "Werner d=16 parametric NPT witness (15I - SWAP)/3824",
+      "expected_valid": true,
+      "lean_verdict": true,
+      "inputs": {"d": "16", "alpha": "15/3824", "beta": "-1/3824"},
+      "outputs": {"trace": "1", "lam_sym": "7/1912", "lam_anti": "1/239", "pt_phi_eig": "-1/3824", "swap_param": "1/239"}
+    },
+    {
+      "id": "GV-13",
+      "pillar": "EN2a",
+      "kind": "positive",
+      "description": "Werner d=128 parametric Theorem 2 witness (127I - SWAP)/2080640",
+      "expected_valid": true,
+      "lean_verdict": true,
+      "inputs": {"d": "128", "alpha": "127/2080640", "beta": "-1/2080640"},
+      "outputs": {"trace": "1", "lam_sym": "63/1040320", "lam_anti": "1/16255", "pt_phi_eig": "-1/2080640", "swap_param": "1/16255"}
+    },
+    {
+      "id": "GV-14",
+      "pillar": "EN2a",
+      "kind": "bug_witness",
+      "description": "BUG2a: Separable d=8 Werner (47I + 6SWAP)/3056 rejected (p < 0)",
+      "expected_valid": false,
+      "lean_verdict": false,
+      "inputs": {"d": "8", "alpha": "47/3056", "beta": "3/1528"},
+      "outputs": {"trace": "1", "lam_sym": "53/3056", "lam_anti": "41/3056", "pt_phi_eig": "95/3056", "swap_param": "-95/382"}
+    },
+    {
+      "id": "GV-15",
+      "pillar": "EN2a",
+      "kind": "negative",
+      "description": "Werner d=2 rejected by d >= 3 guard (even if NPT)",
+      "expected_valid": false,
+      "lean_verdict": false,
+      "inputs": {"d": "2", "alpha": "1/2", "beta": "-1/2"},
+      "outputs": {"trace": "1", "lam_sym": "0", "lam_anti": "1", "pt_phi_eig": "-1/2", "swap_param": "1"}
+    },
+    {
+      "id": "GV-16",
+      "pillar": "EN2a",
+      "kind": "negative",
+      "description": "Non-PSD d=3 Werner with beta < -alpha rejected",
+      "expected_valid": false,
+      "lean_verdict": false,
+      "inputs": {"d": "3", "alpha": "1/6", "beta": "-1/2"},
+      "outputs": {"trace": "0", "lam_sym": "-1/3", "lam_anti": "2/3", "pt_phi_eig": "-4/3", "swap_param": "4"}
+    },
+    {
+      "id": "GV-17",
+      "pillar": "EN2b",
+      "kind": "boundary",
+      "description": "2-qubit PPT maximally Bell-correlated boundary F = 1/2 (p=1/4 each, c=1/4)",
+      "expected_valid": true,
+      "lean_verdict": true,
+      "inputs": {"p0": "1/4", "p1": "1/4", "p2": "1/4", "p3": "1/4", "c": "1/4"},
+      "outputs": {"trace": "1", "ppt_det": "0", "bell_fidelity": "1/2"}
+    },
+    {
+      "id": "GV-18",
+      "pillar": "EN2b",
+      "kind": "bug_witness",
+      "description": "BUG2b: NPT isotropic 2-qubit state F = 5/8 > 1/2 fails PPT (c^2 > p1*p2)",
+      "expected_valid": false,
+      "lean_verdict": false,
+      "inputs": {"p0": "3/8", "p1": "1/8", "p2": "1/8", "p3": "3/8", "c": "1/4"},
+      "outputs": {"trace": "1", "ppt_det": "-3/64", "bell_fidelity": "5/8"}
+    },
+    {
+      "id": "GV-19",
+      "pillar": "EN2b",
+      "kind": "positive",
+      "description": "2-qubit separable classical product state F = 1/4 <= 1/2",
+      "expected_valid": true,
+      "lean_verdict": true,
+      "inputs": {"p0": "1/4", "p1": "1/4", "p2": "1/4", "p3": "1/4", "c": "0"},
+      "outputs": {"trace": "1", "ppt_det": "1/16", "bell_fidelity": "1/4"}
+    },
+    {
+      "id": "GV-20",
+      "pillar": "EN2b",
+      "kind": "negative",
+      "description": "2-qubit unnormalized trace = 9/8 != 1 rejected",
+      "expected_valid": false,
+      "lean_verdict": false,
+      "inputs": {"p0": "3/8", "p1": "1/4", "p2": "1/4", "p3": "1/4", "c": "0"},
+      "outputs": {"trace": "9/8", "ppt_det": "1/16", "bell_fidelity": "5/16"}
+    },
+    {
+      "id": "GV-21",
+      "pillar": "EN3a",
+      "kind": "boundary",
+      "description": "Two-qutrit PPT cost exact plateau Tr(M_k) = Tr(M_{k+1}) = 1",
+      "expected_valid": true,
+      "lean_verdict": true,
+      "inputs": {"tr_cur": "1", "tr_next": "1", "bell_fidelity": "1/2"},
+      "outputs": {"tr_drop": "0", "monogamy_slack": "1/4"}
+    },
+    {
+      "id": "GV-22",
+      "pillar": "EN3a",
+      "kind": "positive",
+      "description": "Monotone PPT cost descent Tr(M_0)=1 -> Tr(M_1)=8/9",
+      "expected_valid": true,
+      "lean_verdict": true,
+      "inputs": {"tr_cur": "1", "tr_next": "8/9", "bell_fidelity": "5/8"},
+      "outputs": {"tr_drop": "1/9", "monogamy_slack": "1/8"}
+    },
+    {
+      "id": "GV-23",
+      "pillar": "EN3a",
+      "kind": "bug_witness",
+      "description": "BUG3a: Non-monotone trace increase Tr_next=10/9 > Tr_cur=1 rejected",
+      "expected_valid": false,
+      "lean_verdict": false,
+      "inputs": {"tr_cur": "1", "tr_next": "10/9", "bell_fidelity": "1/2"},
+      "outputs": {"tr_drop": "-1/9", "monogamy_slack": "1/4"}
+    },
+    {
+      "id": "GV-24",
+      "pillar": "EN3b",
+      "kind": "positive",
+      "description": "Remark 1 isotropic 2-extendible entangled witness F = 5/8 in (1/2, 3/4]",
+      "expected_valid": true,
+      "lean_verdict": true,
+      "inputs": {"tr_cur": "1", "tr_next": "1", "bell_fidelity": "5/8"},
+      "outputs": {"tr_drop": "0", "monogamy_slack": "1/8"}
+    },
+    {
+      "id": "GV-25",
+      "pillar": "EN3b",
+      "kind": "boundary",
+      "description": "Sharp 2-extendibility monogamy ceiling F = 3/4 (u* = (2,0,0,0,0,1,1,0))",
+      "expected_valid": true,
+      "lean_verdict": true,
+      "inputs": {"tr_cur": "1", "tr_next": "1", "bell_fidelity": "3/4"},
+      "outputs": {"tr_drop": "0", "monogamy_slack": "0"}
+    },
+    {
+      "id": "GV-26",
+      "pillar": "EN3b",
+      "kind": "bug_witness",
+      "description": "BUG3b: Pure Bell state F = 1 > 3/4 violates 2-extendibility monogamy",
+      "expected_valid": false,
+      "lean_verdict": false,
+      "inputs": {"tr_cur": "1", "tr_next": "1", "bell_fidelity": "1"},
+      "outputs": {"tr_drop": "0", "monogamy_slack": "-1/4"}
+    },
+    {
+      "id": "GV-27",
+      "pillar": "EN3b",
+      "kind": "negative",
+      "description": "Just above monogamy ceiling F = 751/1000 > 3/4 rejected",
+      "expected_valid": false,
+      "lean_verdict": false,
+      "inputs": {"tr_cur": "1", "tr_next": "1", "bell_fidelity": "751/1000"},
+      "outputs": {"tr_drop": "0", "monogamy_slack": "-1/1000"}
+    },
+    {
+      "id": "GV-28",
+      "pillar": "EN3b",
+      "kind": "negative",
+      "description": "Negative fidelity F = -1/100 rejected fail-closed",
+      "expected_valid": false,
+      "lean_verdict": false,
+      "inputs": {"tr_cur": "1", "tr_next": "1", "bell_fidelity": "-1/100"},
+      "outputs": {"tr_drop": "0", "monogamy_slack": "19/25"}
+    },
+    {
+      "id": "GV-29",
+      "pillar": "EN4a",
+      "kind": "positive",
+      "description": "Rational quantum CHSH witness B = 14/5 (B^2 = 196/25 <= 8) with theta = 3/5",
+      "expected_valid": true,
+      "lean_verdict": true,
+      "inputs": {"e00": "7/10", "e01": "7/10", "e10": "7/10", "e11": "-7/10", "omega": "3/4", "theta": "3/5"},
+      "outputs": {"chsh_b": "14/5", "chsh_b_sq": "196/25", "chsh_sos_gap": "2/25", "omega_prime": "5/8"}
+    },
+    {
+      "id": "GV-30",
+      "pillar": "EN4a",
+      "kind": "positive",
+      "description": "Classical CHSH LHV vertex B = 2 (B^2 = 4 <= 8) with theta = 1/2",
+      "expected_valid": true,
+      "lean_verdict": true,
+      "inputs": {"e00": "1", "e01": "1", "e10": "0", "e11": "0", "omega": "3/4", "theta": "1/2"},
+      "outputs": {"chsh_b": "2", "chsh_b_sq": "4", "chsh_sos_gap": "2", "omega_prime": "3/4"}
+    },
+    {
+      "id": "GV-31",
+      "pillar": "EN4a",
+      "kind": "positive",
+      "description": "Tight rational Tsirelson approximant e = 707/1000 (B = 1414/500, B^2 < 8)",
+      "expected_valid": true,
+      "lean_verdict": true,
+      "inputs": {"e00": "707/1000", "e01": "707/1000", "e10": "707/1000", "e11": "-707/1000", "omega": "4/5", "theta": "3/4"},
+      "outputs": {"chsh_b": "707/250", "chsh_b_sq": "499849/62500", "chsh_sos_gap": "151/125000", "omega_prime": "8/15"}
+    },
+    {
+      "id": "GV-32",
+      "pillar": "EN4a",
+      "kind": "bug_witness",
+      "description": "BUG4a: Popescu-Rohrlich box B = 4 (B^2 = 16 > 8, SOS gap = -4 < 0) rejected",
+      "expected_valid": false,
+      "lean_verdict": false,
+      "inputs": {"e00": "1", "e01": "1", "e10": "1", "e11": "-1", "omega": "3/4", "theta": "1/2"},
+      "outputs": {"chsh_b": "4", "chsh_b_sq": "16", "chsh_sos_gap": "-4", "omega_prime": "3/4"}
+    },
+    {
+      "id": "GV-33",
+      "pillar": "EN4a",
+      "kind": "negative",
+      "description": "Super-Tsirelson rational correlator e = 71/100 (B = 71/25, B^2 > 8) rejected",
+      "expected_valid": false,
+      "lean_verdict": false,
+      "inputs": {"e00": "71/100", "e01": "71/100", "e10": "71/100", "e11": "-71/100", "omega": "1/2", "theta": "1/2"},
+      "outputs": {"chsh_b": "71/25", "chsh_b_sq": "5041/625", "chsh_sos_gap": "-41/1250", "omega_prime": "1/2"}
+    },
+    {
+      "id": "GV-34",
+      "pillar": "EN4b",
+      "kind": "positive",
+      "description": "Low-threshold mixing theta = 1/4 < 1/2, omega = 1/3 > theta -> omega' = 5/9 > 1/2",
+      "expected_valid": true,
+      "lean_verdict": true,
+      "inputs": {"e00": "7/10", "e01": "7/10", "e10": "7/10", "e11": "-7/10", "omega": "1/3", "theta": "1/4"},
+      "outputs": {"chsh_b": "14/5", "chsh_b_sq": "196/25", "chsh_sos_gap": "2/25", "omega_prime": "5/9"}
+    },
+    {
+      "id": "GV-35",
+      "pillar": "EN4b",
+      "kind": "boundary",
+      "description": "Low-threshold boundary theta = 1/4, omega = 1 -> omega' = 1 (vs BUG4b high-branch = 2)",
+      "expected_valid": true,
+      "lean_verdict": true,
+      "inputs": {"e00": "7/10", "e01": "7/10", "e10": "7/10", "e11": "-7/10", "omega": "1", "theta": "1/4"},
+      "outputs": {"chsh_b": "14/5", "chsh_b_sq": "196/25", "chsh_sos_gap": "2/25", "omega_prime": "1"}
+    },
+    {
+      "id": "GV-36",
+      "pillar": "EN4b",
+      "kind": "bug_witness",
+      "description": "BUG4b: Out-of-simplex probability omega = 2 > 1 rejected",
+      "expected_valid": false,
+      "lean_verdict": false,
+      "inputs": {"e00": "7/10", "e01": "7/10", "e10": "7/10", "e11": "-7/10", "omega": "2", "theta": "1/4"},
+      "outputs": {"chsh_b": "14/5", "chsh_b_sq": "196/25", "chsh_sos_gap": "2/25", "omega_prime": "5/3"}
+    },
+    {
+      "id": "GV-37",
+      "pillar": "EN5a",
+      "kind": "positive",
+      "description": "Normalized POVM witness w=(1,0) on amplitude-damping mode c=(-1/2,1/2)",
+      "expected_valid": true,
+      "lean_verdict": true,
+      "inputs": {"c0": "-1/2", "c1": "1/2", "w0": "1", "w1": "0", "lam_min": "0", "lam_max": "1"},
+      "outputs": {"witness_lhs": "1", "span": "1", "geo_rhs": "1", "rhp_rhs": "1"}
+    },
+    {
+      "id": "GV-38",
+      "pillar": "EN5a",
+      "kind": "boundary",
+      "description": "Shifted symmetric witness w=(1/2,-1/2) with span [-1/2, 1/2]",
+      "expected_valid": true,
+      "lean_verdict": true,
+      "inputs": {"c0": "-1/4", "c1": "1/4", "w0": "1/2", "w1": "-1/2", "lam_min": "-1/2", "lam_max": "1/2"},
+      "outputs": {"witness_lhs": "1/2", "span": "1", "geo_rhs": "1/2", "rhp_rhs": "1/2"}
+    },
+    {
+      "id": "GV-39",
+      "pillar": "EN5a",
+      "kind": "bug_witness",
+      "description": "BUG5a: Unnormalized witness w=(2,0) exceeding lam_max=1 rejected",
+      "expected_valid": false,
+      "lean_verdict": false,
+      "inputs": {"c0": "-1/2", "c1": "1/2", "w0": "2", "w1": "0", "lam_min": "0", "lam_max": "1"},
+      "outputs": {"witness_lhs": "2", "span": "1", "geo_rhs": "1", "rhp_rhs": "1"}
+    },
+    {
+      "id": "GV-40",
+      "pillar": "EN5b",
+      "kind": "positive",
+      "description": "Physical qubit GKSL (g1=1/5, gp=1/20, gphi=2/5) certified PSD",
+      "expected_valid": true,
+      "lean_verdict": true,
+      "inputs": {"g1": "1/5", "gp": "1/20", "gphi": "2/5", "lam_min": "0", "lam_max": "1", "x1": "1", "y1": "0", "x2": "0", "y2": "1", "x3": "0", "y3": "0"},
+      "outputs": {"kossakowski_quad": "1/10", "kossakowski_sos": "1/10"}
+    },
+    {
+      "id": "GV-41",
+      "pillar": "EN5b",
+      "kind": "boundary",
+      "description": "Non-heating boundary (g1=1/5, gp=0, gphi=2/5) attains exact 0 on (x1=1,y2=1)",
+      "expected_valid": true,
+      "lean_verdict": true,
+      "inputs": {"g1": "1/5", "gp": "0", "gphi": "2/5", "lam_min": "0", "lam_max": "1", "x1": "1", "y1": "0", "x2": "0", "y2": "1", "x3": "0", "y3": "0"},
+      "outputs": {"kossakowski_quad": "0", "kossakowski_sos": "0"}
+    },
+    {
+      "id": "GV-42",
+      "pillar": "EN5b",
+      "kind": "bug_witness",
+      "description": "BUG5b: Non-physical regression gp=-1/100 refuted with -1/50 < 0 on (x1=1,y2=1)",
+      "expected_valid": false,
+      "lean_verdict": false,
+      "inputs": {"g1": "1/5", "gp": "-1/100", "gphi": "2/5", "lam_min": "0", "lam_max": "1", "x1": "1", "y1": "0", "x2": "0", "y2": "1", "x3": "0", "y3": "0"},
+      "outputs": {"kossakowski_quad": "-1/50", "kossakowski_sos": "-1/50"}
+    },
+    {
+      "id": "GV-43",
+      "pillar": "EN5b",
+      "kind": "negative",
+      "description": "Negative dephasing gphi = -1/1000 rejected with negative quadratic on x3=1",
+      "expected_valid": false,
+      "lean_verdict": false,
+      "inputs": {"g1": "1/5", "gp": "1/20", "gphi": "-1/1000", "lam_min": "0", "lam_max": "1", "x1": "0", "y1": "0", "x2": "0", "y2": "0", "x3": "1", "y3": "0"},
+      "outputs": {"kossakowski_quad": "-1/1000", "kossakowski_sos": "-1/1000"}
+    },
+    {
+      "id": "GV-44",
+      "pillar": "PIPELINE",
+      "kind": "positive",
+      "description": "Compositional 5-pillar EN1-EN5 pipeline certificate inhabitation witness",
+      "expected_valid": true,
+      "lean_verdict": true,
+      "inputs": {"en1_ad_ij": "12/25", "en1_kappa": "1", "en2_d": "8", "en2_alpha": "47/2960", "en2_beta": "-6/2960", "en3_bell_fidelity": "5/8", "en4_e00": "7/10", "en4_omega": "3/4", "en4_theta": "3/5", "en5_g1": "1/5", "en5_gp": "1/20", "en5_gphi": "2/5"},
+      "outputs": {"pipeline_valid": "true"}
+    }
+  ]
+}

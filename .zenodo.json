@@ -1,0 +1,37 @@
+{
+  "title": "EntangleCert: Proof-Carrying Quantum Entanglement, PPT-Squared Toroidal Cores, NPT Bound Entanglement, Extendibility Monogamy, Synchronous NPA, and GKSL Physicality",
+  "version": "1.0.0",
+  "publication_date": "2026-12-17",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "description": "Proof-carrying quantum entanglement verifier and Pure-Init Lean 4.37.0 formalization covering PPT-squared toroidal-core DOC composition, NPT bound entanglement in every local dimension d >= 3, PPT entanglement-cost termination and two-extendibility monogamy, synchronous NPA nonlocality and threshold mixing, and open-quantum non-Markovianity witnesses plus GKSL Kossakowski physicality. Independent research by Jordan D. Endres; not affiliated with or endorsed by Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "keywords": [
+    "quantum entanglement",
+    "PPT-squared",
+    "NPT bound entanglement",
+    "two-extendibility",
+    "synchronous NPA",
+    "GKSL Kossakowski",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/inSeas0n/entanglecert-frontier",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "resource_type": "other"
+    }
+  ]
+}

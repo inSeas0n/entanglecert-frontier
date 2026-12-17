@@ -1,0 +1,29 @@
+# EntangleCert v1.0.0
+
+> Proof-carrying quantum entanglement verifier and Pure-Init Lean 4.37.0 formalization for PPT-squared toroidal cores, NPT bound entanglement (d >= 3), PPT entanglement-cost termination and two-extendibility monogamy, synchronous NPA nonlocality and threshold mixing, and open-quantum non-Markovianity / GKSL Kossakowski physicality.
+
+- Author: Jordan D. Endres (Independent Researcher, ORCID `0009-0007-1081-324X`, https://jordanendres.com)
+- Repository: https://github.com/inSeas0n/entanglecert-frontier
+- License: MIT (code) + CC0-1.0 (Lean proofs, certificates, golden vectors)
+- Track: Constellation `formal / math-crypto-numeric` (0 B GPU; CPU-only exact-Q / Q[i])
+
+## Key Verified Artifacts
+- `lean/EntangleCert/*.lean`: 10-module Pure-Init Lean 4.37.0 tower (87 audited theorems, 187 positive theorems, 0 Mathlib, 0 `Classical.choice`, 0 `sorryAx`).
+- `lean/Challenge.lean`, `formalization.yaml`, `comparator.json`: Day-0 Palomar pack verified across 5/5 independent kernels (25 pinned theorems).
+- `lean/neg/neg_01.lean`..`neg_10.lean`: 10/10 failing negative controls (2 per pillar).
+- `proofs/symbolic/verify_entangle_z3.py`: 37/37 Z3 QF_LRA/QF_NIA/QF_NRA checks (`0` `unknown`, 0.20 s).
+- `artifacts/golden_vectors.json` (+ `.sha256`): 44/44 3-way bit-exact parity across Lean, exact-Q Python, and live operational quantum oracle.
+- `artifacts/phase1_report.json`: Suites A–D + 12/12 red-team attacks blocked (0 FN / 0 FP), `n_boot = 5,000` bootstrap CIs, 96/96 unphysical GKSL repaired, 2/2 float64 `-1e-10` boundary cliffs caught.
+
+## Verification Commands
+```bash
+(cd lean && lake build EntangleCert VerifyAxioms EmitGoldenVectors Challenge)
+(cd lean && lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean)
+(cd lean && lake env lean -D warningAsError=true -D warn.sorry=true --run EmitGoldenVectors.lean)
+uv run --no-sync python proofs/symbolic/verify_entangle_z3.py
+uv run --no-sync python bench/run_all_suites.py
+uv run --no-sync pytest -v
+```
+
+## Affiliation Disclaimer
+Independent research by Jordan D. Endres; not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. AI assistance by Gemini 4 Neon xHigh alongside human and machine verification.

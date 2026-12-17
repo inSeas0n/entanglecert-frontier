@@ -1,0 +1,37 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "EntangleCert: Proof-Carrying Quantum Entanglement, PPT-Squared Toroidal Cores, NPT Bound Entanglement, Extendibility Monogamy, Synchronous NPA, and GKSL Physicality",
+  "version": "1.0.0",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "description": "Pure-Init Lean 4.37.0, Z3, and zero-float exact-Q/Q[i] verifier for PPT-squared toroidal DOC composition, NPT bound entanglement (d >= 3), PPT entanglement-cost termination and 2-extendibility monogamy, synchronous NPA nonlocality, and non-Markovianity / GKSL Kossakowski physicality.",
+  "codeRepository": "https://github.com/inSeas0n/entanglecert-frontier",
+  "url": "https://jordanendres.com",
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC0-1.0"
+  ],
+  "programmingLanguage": [
+    "Lean 4",
+    "Python"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Jordan D.",
+      "familyName": "Endres",
+      "email": "jdendres93@gmail.com",
+      "@id": "https://orcid.org/0009-0007-1081-324X"
+    }
+  ],
+  "keywords": [
+    "quantum entanglement",
+    "PPT-squared",
+    "NPT bound entanglement",
+    "two-extendibility",
+    "synchronous NPA",
+    "GKSL Kossakowski",
+    "Lean 4"
+  ]
+}

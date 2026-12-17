@@ -1,0 +1,25 @@
+name = "entanglecert"
+version = "1.0.0"
+defaultTargets = ["EntangleCert", "Challenge", "VerifyAxioms", "EmitGoldenVectors"]
+moreLeanArgs = [
+  "-DwarningAsError=true",
+  "-Dwarn.sorry=true",
+  "-Dlinter.unusedSimpArgs=true",
+  "-Dlinter.unusedVariables=true",
+]
+
+[leanOptions]
+warningAsError = true
+maxHeartbeats = 200000
+
+[[lean_lib]]
+name = "EntangleCert"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "VerifyAxioms"
+
+[[lean_lib]]
+name = "EmitGoldenVectors"

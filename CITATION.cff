@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use EntangleCert, please cite this software and formalization."
+type: software
+title: "EntangleCert: Proof-Carrying Quantum Entanglement, PPT-Squared Toroidal Cores, NPT Bound Entanglement, Extendibility Monogamy, Synchronous NPA, and GKSL Physicality"
+version: 1.0.0
+date-released: "2026-12-17"
+license:
+  - MIT
+  - CC0-1.0
+repository-code: "https://github.com/inSeas0n/entanglecert-frontier"
+url: "https://jordanendres.com"
+authors:
+  - family-names: Endres
+    given-names: Jordan D.
+    email: jdendres93@gmail.com
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - quantum entanglement
+  - PPT-squared conjecture
+  - NPT bound entanglement
+  - two-extendibility monogamy
+  - synchronous NPA hierarchy
+  - GKSL Kossakowski physicality
+  - Lean 4
+  - Palomar verification

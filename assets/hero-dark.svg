@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 424" width="900" height="424" role="img" aria-labelledby="ec-dark-title ec-dark-desc">
+  <title id="ec-dark-title">EntangleCert v1.0.0 — Proof-Carrying Quantum Entanglement</title>
+  <desc id="ec-dark-desc">Pure-Init Lean 4.37.0, 5-kernel Palomar, Z3 SMT, and zero-float exact-Q verification summary for EntangleCert v1.0.0.</desc>
+  <defs>
+    <clipPath id="ec-dark-clip">
+      <rect x="10" y="10" width="880" height="404" rx="18"/>
+    </clipPath>
+    <linearGradient id="ec-dark-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#11161F"/>
+      <stop offset="100%" stop-color="#0D1117"/>
+    </linearGradient>
+    <style>
+      .ec-sans { font-family: "Plus Jakarta Sans", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; }
+      .ec-num { font-variant-numeric: tabular-nums; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#ec-dark-clip)">
+    <rect x="10" y="10" width="880" height="404" fill="url(#ec-dark-bg)"/>
+    <rect x="10" y="10" width="220" height="5" fill="#4C9AFF"/>
+    <rect x="230" y="10" width="220" height="5" fill="#F87171"/>
+    <rect x="450" y="10" width="220" height="5" fill="#FBBF24"/>
+    <rect x="670" y="10" width="220" height="5" fill="#34D399"/>
+  </g>
+  <rect x="10" y="10" width="880" height="404" rx="18" fill="none" stroke="#303846" stroke-width="1.5"/>
+
+  <g>
+    <rect x="32" y="34" width="330" height="28" rx="14" fill="#172A45" stroke="#2D4F7C" stroke-width="1"/>
+    <text x="197" y="53" text-anchor="middle" class="ec-sans ec-num" font-size="14" font-weight="600" fill="#93C5FD">FORMAL QUANTUM VERIFICATION · v1.0.0</text>
+  </g>
+  <g>
+    <rect x="614" y="34" width="254" height="28" rx="14" fill="#123026" stroke="#22634D" stroke-width="1"/>
+    <text x="741" y="53" text-anchor="middle" class="ec-sans ec-num" font-size="14" font-weight="600" fill="#6EE7B7">PURE-INIT LEAN 4.37.0 · 0 B GPU</text>
+  </g>
+
+  <text x="32" y="102" class="ec-sans" font-size="38" font-weight="700" fill="#F3F6FA">EntangleCert</text>
+  <text x="292" y="102" class="ec-sans" font-size="20" font-weight="500" fill="#C2C9D6">Proof-Carrying Quantum Entanglement</text>
+  <text x="32" y="131" class="ec-sans" font-size="14.5" font-weight="500" fill="#C2C9D6">PPT-Squared Toroidal Cores · NPT Bound Entanglement (d ≥ 3) · Monogamy · Sync NPA · GKSL</text>
+
+  <g transform="translate(32, 152)">
+    <rect x="0" y="0" width="408" height="104" rx="14" fill="#161C26" stroke="#2D3748" stroke-width="1.2"/>
+    <rect x="0" y="14" width="4" height="76" rx="2" fill="#60A5FA"/>
+    <text x="20" y="28" class="ec-sans" font-size="15.5" font-weight="600" fill="#E2E8F0">Pure-Init Lean 4.37.0 Tower</text>
+    <text x="20" y="62" class="ec-sans ec-num" font-size="25" font-weight="700" fill="#93C5FD">87 Audited · 187 Positive</text>
+    <text x="20" y="88" class="ec-sans" font-size="14" font-weight="500" fill="#C2C9D6">0 Classical.choice · 0 Mathlib · 0 sorryAx</text>
+  </g>
+
+  <g transform="translate(460, 152)">
+    <rect x="0" y="0" width="408" height="104" rx="14" fill="#161C26" stroke="#2D3748" stroke-width="1.2"/>
+    <rect x="0" y="14" width="4" height="76" rx="2" fill="#34D399"/>
+    <text x="20" y="28" class="ec-sans" font-size="15.5" font-weight="600" fill="#E2E8F0">Palomar 5-Kernel + Z3 SMT</text>
+    <text x="20" y="62" class="ec-sans ec-num" font-size="25" font-weight="700" fill="#6EE7B7">5 / 5 Kernels · 37 / 37 Z3</text>
+    <text x="20" y="88" class="ec-sans" font-size="14" font-weight="500" fill="#C2C9D6">25 pinned theorems · 10/10 neg controls fail</text>
+  </g>
+
+  <g transform="translate(32, 272)">
+    <rect x="0" y="0" width="408" height="104" rx="14" fill="#161C26" stroke="#2D3748" stroke-width="1.2"/>
+    <rect x="0" y="14" width="4" height="76" rx="2" fill="#A78BFA"/>
+    <text x="20" y="28" class="ec-sans" font-size="15.5" font-weight="600" fill="#E2E8F0">3-Way Bit-Exact Oracle Parity</text>
+    <text x="20" y="62" class="ec-sans ec-num" font-size="25" font-weight="700" fill="#C4B5FD">44 / 44 Golden Vectors</text>
+    <text x="20" y="88" class="ec-sans" font-size="14" font-weight="500" fill="#C2C9D6">Lean ↔ Exact-Q Python ↔ Live Oracle · SHA-256</text>
+  </g>
+
+  <g transform="translate(460, 272)">
+    <rect x="0" y="0" width="408" height="104" rx="14" fill="#161C26" stroke="#2D3748" stroke-width="1.2"/>
+    <rect x="0" y="14" width="4" height="76" rx="2" fill="#FBBF24"/>
+    <text x="20" y="28" class="ec-sans" font-size="15.5" font-weight="600" fill="#E2E8F0">Exact-Q LDLᵀ &amp; Red-Team Gate</text>
+    <text x="20" y="62" class="ec-sans ec-num" font-size="25" font-weight="700" fill="#FCD34D">12 / 12 Blocked · 2 / 2 Cliffs</text>
+    <text x="20" y="88" class="ec-sans" font-size="14" font-weight="500" fill="#C2C9D6">0.23 ms exact-Q verify · 96/96 GKSL repaired</text>
+  </g>
+
+  <text x="32" y="399" class="ec-sans ec-num" font-size="14" font-weight="500" fill="#C2C9D6">Jordan D. Endres (ORCID 0009-0007-1081-324X) · Independent Research · MIT / CC0-1.0</text>
+</svg>

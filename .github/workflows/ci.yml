@@ -1,0 +1,100 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  CUDA_VISIBLE_DEVICES: "-1"
+  PYTHONUTF8: "1"
+  ELAN_NO_UPDATE: "1"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install elan and pinned Lean 4.37.0
+        shell: bash
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.37.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Setup uv and Python 3.14
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Sync Python dependencies
+        run: uv sync --locked --extra dev
+
+      - name: Sequential Lean 4.37.0 build, VerifyAxioms, Challenge, EmitGoldenVectors, and 10 negative controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          export ELAN_TOOLCHAIN="leanprover/lean4:v4.37.0"
+          (cd lean && lake build EntangleCert VerifyAxioms EmitGoldenVectors Challenge)
+          (cd lean && lake env lean -D warningAsError=true -D warn.sorry=true -D linter.unusedSimpArgs=true -D linter.unusedVariables=true VerifyAxioms.lean)
+          (cd lean && lake env lean -D warningAsError=true -D warn.sorry=true -D linter.unusedSimpArgs=true -D linter.unusedVariables=true Challenge.lean)
+          (cd lean && lake env lean -D warningAsError=true -D warn.sorry=true --run EmitGoldenVectors.lean)
+          for f in lean/neg/neg_*.lean; do
+            if (cd lean && lake env lean -D warningAsError=true -D warn.sorry=true "neg/$(basename "$f")"); then
+              echo "ERROR: negative control unexpectedly succeeded: $f"
+              exit 1
+            fi
+          done
+
+      - name: Verify Z3 symbolic suite, golden vectors, and benchmark suites A-D + red-team
+        run: |
+          uv run --no-sync python proofs/symbolic/verify_entangle_z3.py
+          uv run --no-sync entanglecert verify-golden
+          uv run --no-sync python bench/run_all_suites.py
+
+      - name: Run pytest, ruff, and ty
+        run: |
+          uv run --no-sync pytest -v
+          uv run --no-sync ruff format --check .
+          uv run --no-sync ruff check .
+          uv run --no-sync ty check --python-platform linux .
+
+      - name: Verify LF endings and SHA256SUMS.txt
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, subprocess, sys
+
+          tracked = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
+          binary_exts = {".pdf", ".png", ".jpg", ".jpeg", ".webp", ".npy", ".olean"}
+          crlf = []
+          for rel in tracked:
+              p = Path(rel)
+              if p.suffix.lower() in binary_exts or not p.is_file():
+                  continue
+              if b"\r\n" in p.read_bytes():
+                  crlf.append(rel)
+          if crlf:
+              print("CRLF detected:", crlf)
+              sys.exit(1)
+
+          sums_file = Path("SHA256SUMS.txt")
+          if sums_file.exists():
+              for line in sums_file.read_text(encoding="utf-8").splitlines():
+                  if not line.strip():
+                      continue
+                  digest, rel = line.split("  ", 1)
+                  actual = hashlib.sha256(Path(rel).read_bytes()).hexdigest()
+                  if actual != digest:
+                      print(f"SHA256 mismatch for {rel}: {actual} != {digest}")
+                      sys.exit(1)
+          print("LF and SHA256SUMS checks passed.")
+          PY

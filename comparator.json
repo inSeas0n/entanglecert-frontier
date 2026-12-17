@@ -1,0 +1,64 @@
+{
+  "schema_version": "palomar-comparator-v1",
+  "challenge_module": "Challenge",
+  "solution_module": "EntangleCert",
+  "theorem_names": [
+    "EntangleCert.RatQ.realify_quadform_eq",
+    "EntangleCert.RatQ.ldlt_psd",
+    "EntangleCert.RatQ.ldlt_strict_pd",
+    "EntangleCert.ToroidalPPT2.toroidal_mixing_residual_nonneg",
+    "EntangleCert.ToroidalPPT2.toroidal_d4_universal_vs_rank1_sep",
+    "EntangleCert.ToroidalPPT2.doc_choi_block_psd_iff",
+    "EntangleCert.ToroidalPPT2.verifyToroidalPPT2_sound",
+    "EntangleCert.NPTBoundEnt.werner_npt_iff_swap_pos",
+    "EntangleCert.NPTBoundEnt.werner_d3_witness_npt",
+    "EntangleCert.NPTBoundEnt.werner_d8_witness_npt",
+    "EntangleCert.NPTBoundEnt.werner_ge128_witness_npt",
+    "EntangleCert.NPTBoundEnt.two_qubit_ppt_bell_fidelity_le_half",
+    "EntangleCert.ExtendCost.ppt_cost_trace_monotone",
+    "EntangleCert.ExtendCost.ppt_cost_chain_plateau_collapse",
+    "EntangleCert.ExtendCost.monogamy_2ext_bell_fidelity_le_three_quarters",
+    "EntangleCert.SyncNPA.chsh_tsirelson_sq_le_eight",
+    "EntangleCert.SyncNPA.pr_box_not_psd",
+    "EntangleCert.SyncNPA.threshold_mix_equivalence",
+    "EntangleCert.NonMarkovGKSL.trace_preserving_witness_lb",
+    "EntangleCert.NonMarkovGKSL.positive_povm_rhp_lb",
+    "EntangleCert.NonMarkovGKSL.qubit_kossakowski_psd_of_rates_nonneg",
+    "EntangleCert.NonMarkovGKSL.verifyEntanglePipeline_sound",
+    "EntangleCert.GoldenVectors.golden_pipeline_inhabited",
+    "EntangleCert.GoldenVectors.golden_vectors_all_match_expected",
+    "EntangleCert.GoldenVectors.golden_all_bug_witnesses_rejected"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true,
+  "lake_dir": "lean",
+  "lean_toolchain": "leanprover/lean4:v4.37.0",
+  "challenge_file": "lean/Challenge.lean",
+  "comparator_hash": "412e0f3d233459a30fcedaeca444c4938bc0eb98e5c11e0ec538ccf2295e03bc",
+  "file_sha256": {
+    "lean/Challenge.lean": "7e94f3c99583b55aab5968f787a14b17be5c5591cb299bb177901de464e57166",
+    "lean/EntangleCert.lean": "836801a25d4d4da31e01c7f5b93c7a93f7119afe4fb4f943f95411dc5a3e4c02",
+    "lean/lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
+    "lean/lakefile.toml": "4b39bdffb1577a92269061f0ee19fe26054bf6a19575d116a4fb8365cb171eb6",
+    "lean/lake-manifest.json": "30f9d1e15955054357a1504d75d3fbd3fac14fd7a2ff9b31d14f4d6524e39639"
+  },
+  "paranoid_kernel_receipt": {
+    "lean_check_level": "KERNEL_PARANOID",
+    "kernels_passed": [
+      "con-leche",
+      "con-ron",
+      "lean-kernel-challenge",
+      "leanchecker-paranoid",
+      "nanoda_bin"
+    ],
+    "kernels_skipped": [
+      "lean4lean:incompatible_olean_header_v4.37.0"
+    ],
+    "paranoid_theorems_checked": 25,
+    "note": "100% Pure-Init Lean 4.37.0 (0 Mathlib, 0 Classical.choice, 0 sorryAx, 0 native_decide; 23 propext-only, 2 {propext, Quot.sound}); full NDJSON export of all 25 Challenge.lean theorems replays cleanly across leanchecker-paranoid, nanoda_bin, con-leche, and con-ron.",
+    "verify_command": "agy-verify publish-audit --repos entanglecert-frontier --include-staging --paranoid --palomar-ready --pretty"
+  }
+}

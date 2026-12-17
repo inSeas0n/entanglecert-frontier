@@ -1,0 +1,226 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "EntangleCert v1.0.0: Proof-Carrying Quantum Entanglement, PPT-Squared Toroidal Cores, NPT Bound Entanglement, PPT Cost Termination & Two-Extendibility, Synchronous NPA Nonlocality & Open-Quantum Non-Markovianity / GKSL Physicality"
+  description: >-
+    Pure Init-only Lean 4 (v4.37.0, 0 Mathlib) formalization proving all five quantum
+    information certification pillars (EN1-EN5, 25 audited headline theorems in Challenge.lean,
+    87 audited theorems in VerifyAxioms.lean, 187 total positive theorems across 11 positive
+    files, 0 sorry, 0 Classical.choice, 0 native_decide): exact RatQ realified Hermitian
+    quadratic-form equivalence and LDL^T PSD/strict-PD soundness (RatQ), toroidal-core PPT^2
+    squared classical mixing criterion, Remark 1 d=4 rank-1 vs universal separation, and DOC
+    Choi/PPT 2x2 block positivity (EN1), Werner trace/PSD/NPT equivalence, Theorem 2 rational
+    witnesses for d=3, d=8, and all d>=128, d=2 impossibility, and constructive zero-sqrt
+    2-qubit PPT Bell fidelity F<=1/2 (EN2), PPT entanglement-cost SDP chain trace monotonicity,
+    zero-trace PSD plateau collapse, and exact 3-qubit block-SOS 2-extendibility monogamy
+    F<=3/4 plus isotropic F=5/8 separation witness (EN3), pure-Q level-1 NPA CHSH Tsirelson
+    SOS B^2<=8, PR-box refutation, and exact threshold-mixing equivalence (EN4), and
+    cleared-denominator non-Markovianity witness normalization, trace-preserving geometric D_T
+    and positive-POVM RHP lower bounds, single-qubit GKSL Kossakowski exact SOS physicality,
+    and compositional 5-pillar pipeline soundness with 44 canonical golden vectors (EN5).
+    Restated and axiom-pinned in lean/Challenge.lean (25 audited theorems, strictly <=
+    {propext, Quot.sound} with 0 Classical.choice, 0 sorryAx, 0 native_decide), independently
+    replayed end-to-end across 5 kernels (Lean 4.37.0, leanchecker-paranoid, nanoda_bin,
+    con-leche, con-ron) and paired with 10 failing negative controls (lean/neg/neg_01..10.lean).
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0"
+
+classification:
+  arxiv:
+    - "quant-ph"
+    - "cs.LO"
+    - "math.OC"
+    - "math.FA"
+  msc2020:
+    - "81P40"
+    - "81P45"
+    - "81S22"
+    - "68V15"
+    - "90C22"
+
+sources:
+  - title: "EntangleCert v1.0.0: Proof-Carrying Quantum Entanglement, PPT-Squared Toroidal Cores, NPT Bound Entanglement, PPT Cost Termination & Two-Extendibility, Synchronous NPA Nonlocality & Open-Quantum Non-Markovianity / GKSL Physicality"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://github.com/inSeas0n/entanglecert-frontier"
+    type: "software"
+    location: "lean/EntangleCert/ (10-module Pure-Init Lean 4.37.0 tower) and artifacts/golden_vectors.json"
+    relationship: "formalizes"
+    license: "MIT AND CC0-1.0"
+    author_endorsement: "participated"
+    note: "Standalone local release v1.0.0; Zenodo archival DOI pending post-review release."
+
+related_formalizations:
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with Patrick Hayden's Palomar minimal-import Challenge.lean,
+      formalization.yaml (v0.4), and comparator.json verification convention (arXiv:2611.21749);
+      mathematically independent quantum entanglement and open-quantum certification tower
+      built in Pure-Init Lean 4.37.0 with zero Mathlib and zero Classical.choice.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon xHigh"
+      framework: "Antigravity"
+      tool_setup: "Pure-Init Lean 4.37.0 Lake build, #guard_msgs exact axiom pinning, 10/10 negative controls, 44 deterministic golden vectors, Z3 symbolic verifier, and agy-verify 5-kernel replay"
+      cost:
+        hardware: "CPU-only Lean 4.37.0 verification (0 B GPU)"
+  notes: >-
+    Research direction, proof architecture, and verification gates were directed and reviewed by
+    Jordan D. Endres with AI assistance from Gemini 4 Neon xHigh; all Lean 4.37.0 theorems,
+    negative controls, golden vectors, Z3 checks, and independent external kernel replays
+    (leanchecker-paranoid, nanoda_bin, con-leche, con-ron) were independently machine-checked.
+    Independent research by Jordan D. Endres; not affiliated with, endorsed by, sponsored by, or
+    officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature
+    Portfolio.
+
+status:
+  scope: >-
+    Covers 11 positive Pure-Init Lean 4.37.0 files (RatQ, ToroidalPPT2, NPTBoundEnt,
+    ExtendCost, SyncNPA, NonMarkovGKSL, GoldenVectors, EntangleCert umbrella, Challenge,
+    VerifyAxioms, EmitGoldenVectors; 187 positive theorems total, 87 audited in VerifyAxioms,
+    0 sorry, 0 Mathlib, 0 Classical.choice) and 10 failing negative controls
+    (lean/neg/neg_01..10.lean, 2 per pillar). Challenge.lean audits 25 headline theorems
+    strictly in {propext, Quot.sound} (23 propext-only, 2 {propext, Quot.sound}; 0
+    Classical.choice, 0 sorryAx, 0 native_decide).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "Set-Location lean; lake build; agy-verify publish-audit --repos entanglecert-frontier --include-staging --paranoid --palomar-ready --pretty"
+  main_results:
+    - declaration: "EntangleCert.RatQ.realify_quadform_eq"
+      file: "lean/EntangleCert/RatQ.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "EntangleCert.RatQ.ldlt_psd"
+      file: "lean/EntangleCert/RatQ.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "EntangleCert.RatQ.ldlt_strict_pd"
+      file: "lean/EntangleCert/RatQ.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "EntangleCert.ToroidalPPT2.toroidal_mixing_residual_nonneg"
+      file: "lean/EntangleCert/ToroidalPPT2.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "EntangleCert.ToroidalPPT2.toroidal_d4_universal_vs_rank1_sep"
+      file: "lean/EntangleCert/ToroidalPPT2.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "EntangleCert.ToroidalPPT2.doc_choi_block_psd_iff"
+      file: "lean/EntangleCert/ToroidalPPT2.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "EntangleCert.ToroidalPPT2.verifyToroidalPPT2_sound"
+      file: "lean/EntangleCert/ToroidalPPT2.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "EntangleCert.NPTBoundEnt.werner_npt_iff_swap_pos"
+      file: "lean/EntangleCert/NPTBoundEnt.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "EntangleCert.NPTBoundEnt.werner_d3_witness_npt"
+      file: "lean/EntangleCert/NPTBoundEnt.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "EntangleCert.NPTBoundEnt.werner_d8_witness_npt"
+      file: "lean/EntangleCert/NPTBoundEnt.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "EntangleCert.NPTBoundEnt.werner_ge128_witness_npt"
+      file: "lean/EntangleCert/NPTBoundEnt.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "EntangleCert.NPTBoundEnt.two_qubit_ppt_bell_fidelity_le_half"
+      file: "lean/EntangleCert/NPTBoundEnt.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "EntangleCert.ExtendCost.ppt_cost_trace_monotone"
+      file: "lean/EntangleCert/ExtendCost.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "EntangleCert.ExtendCost.ppt_cost_chain_plateau_collapse"
+      file: "lean/EntangleCert/ExtendCost.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "EntangleCert.ExtendCost.monogamy_2ext_bell_fidelity_le_three_quarters"
+      file: "lean/EntangleCert/ExtendCost.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "EntangleCert.SyncNPA.chsh_tsirelson_sq_le_eight"
+      file: "lean/EntangleCert/SyncNPA.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "EntangleCert.SyncNPA.pr_box_not_psd"
+      file: "lean/EntangleCert/SyncNPA.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "EntangleCert.SyncNPA.threshold_mix_equivalence"
+      file: "lean/EntangleCert/SyncNPA.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "EntangleCert.NonMarkovGKSL.trace_preserving_witness_lb"
+      file: "lean/EntangleCert/NonMarkovGKSL.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "EntangleCert.NonMarkovGKSL.positive_povm_rhp_lb"
+      file: "lean/EntangleCert/NonMarkovGKSL.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "EntangleCert.NonMarkovGKSL.qubit_kossakowski_psd_of_rates_nonneg"
+      file: "lean/EntangleCert/NonMarkovGKSL.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "EntangleCert.NonMarkovGKSL.verifyEntanglePipeline_sound"
+      file: "lean/EntangleCert/NonMarkovGKSL.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "EntangleCert.GoldenVectors.golden_pipeline_inhabited"
+      file: "lean/EntangleCert/GoldenVectors.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "EntangleCert.GoldenVectors.golden_vectors_all_match_expected"
+      file: "lean/EntangleCert/GoldenVectors.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "EntangleCert.GoldenVectors.golden_all_bug_witnesses_rejected"
+      file: "lean/EntangleCert/GoldenVectors.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"

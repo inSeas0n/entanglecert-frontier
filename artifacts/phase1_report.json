@@ -1,0 +1,500 @@
+{
+  "schema": "entanglecert-phase1-report-v1",
+  "version": "1.0.0",
+  "gpu_bytes_used": 0,
+  "elapsed_seconds": 0.274,
+  "all_gates_passed": true,
+  "suite_a": {
+    "doc_grid_count": 10,
+    "doc_grid": [
+      {
+        "family": "depolarizing_d2",
+        "d": 2,
+        "kappa": "1",
+        "certified_eb": true,
+        "min_sq_slack": "4/27"
+      },
+      {
+        "family": "depolarizing_d2",
+        "d": 2,
+        "kappa": "2",
+        "certified_eb": true,
+        "min_sq_slack": "0"
+      },
+      {
+        "family": "depolarizing_d3",
+        "d": 3,
+        "kappa": "1",
+        "certified_eb": true,
+        "min_sq_slack": "377/4096"
+      },
+      {
+        "family": "depolarizing_d3",
+        "d": 3,
+        "kappa": "2",
+        "certified_eb": true,
+        "min_sq_slack": "185/4096"
+      },
+      {
+        "family": "depolarizing_d4",
+        "d": 4,
+        "kappa": "1",
+        "certified_eb": true,
+        "min_sq_slack": "2812/50625"
+      },
+      {
+        "family": "depolarizing_d4",
+        "d": 4,
+        "kappa": "2",
+        "certified_eb": true,
+        "min_sq_slack": "368/10125"
+      },
+      {
+        "family": "depolarizing_d6",
+        "d": 6,
+        "kappa": "1",
+        "certified_eb": true,
+        "min_sq_slack": "5588/214375"
+      },
+      {
+        "family": "depolarizing_d6",
+        "d": 6,
+        "kappa": "2",
+        "certified_eb": true,
+        "min_sq_slack": "31616/1500625"
+      },
+      {
+        "family": "depolarizing_d8",
+        "d": 8,
+        "kappa": "1",
+        "certified_eb": true,
+        "min_sq_slack": "8756/583443"
+      },
+      {
+        "family": "depolarizing_d8",
+        "d": 8,
+        "kappa": "2",
+        "certified_eb": true,
+        "min_sq_slack": "69200/5250987"
+      }
+    ],
+    "remark1_d4_separation": {
+      "universal_m2_valid": false,
+      "rank1_kappa1_valid": true,
+      "separation_certified": true
+    },
+    "werner_npt_sweep": [
+      {
+        "d": 2,
+        "alpha": "1/2",
+        "beta": "-1/2",
+        "certified_npt_ge3": false,
+        "swap_param": "1",
+        "pt_phi_eig": "-1/2"
+      },
+      {
+        "d": 3,
+        "alpha": "1579/12582",
+        "beta": "-181/4194",
+        "certified_npt_ge3": true,
+        "swap_param": "25/2097",
+        "pt_phi_eig": "-25/6291"
+      },
+      {
+        "d": 4,
+        "alpha": "3/44",
+        "beta": "-1/44",
+        "certified_npt_ge3": true,
+        "swap_param": "1/11",
+        "pt_phi_eig": "-1/44"
+      },
+      {
+        "d": 8,
+        "alpha": "47/2960",
+        "beta": "-3/1480",
+        "certified_npt_ge3": true,
+        "swap_param": "1/370",
+        "pt_phi_eig": "-1/2960"
+      },
+      {
+        "d": 16,
+        "alpha": "15/3824",
+        "beta": "-1/3824",
+        "certified_npt_ge3": true,
+        "swap_param": "1/239",
+        "pt_phi_eig": "-1/3824"
+      },
+      {
+        "d": 128,
+        "alpha": "127/2080640",
+        "beta": "-1/2080640",
+        "certified_npt_ge3": true,
+        "swap_param": "1/16255",
+        "pt_phi_eig": "-1/2080640"
+      }
+    ],
+    "two_qubit_isotropic_sweep": [
+      {
+        "F": "1/8",
+        "ppt_certified": true,
+        "ppt_det": "5/64",
+        "bell_fidelity": "1/8"
+      },
+      {
+        "F": "1/4",
+        "ppt_certified": true,
+        "ppt_det": "1/16",
+        "bell_fidelity": "1/4"
+      },
+      {
+        "F": "3/8",
+        "ppt_certified": true,
+        "ppt_det": "7/192",
+        "bell_fidelity": "3/8"
+      },
+      {
+        "F": "1/2",
+        "ppt_certified": true,
+        "ppt_det": "0",
+        "bell_fidelity": "1/2"
+      },
+      {
+        "F": "5/8",
+        "ppt_certified": false,
+        "ppt_det": "-3/64",
+        "bell_fidelity": "5/8"
+      },
+      {
+        "F": "3/4",
+        "ppt_certified": false,
+        "ppt_det": "-5/48",
+        "bell_fidelity": "3/4"
+      },
+      {
+        "F": "7/8",
+        "ppt_certified": false,
+        "ppt_det": "-11/64",
+        "bell_fidelity": "7/8"
+      }
+    ],
+    "three_way_parity": {
+      "ok": true,
+      "reason": "ok",
+      "actual_sha256": "6852bd47d732c5c3f2e0788574615155b91df6699ea448215f81ac73bd3af811",
+      "expected_sha256": "6852bd47d732c5c3f2e0788574615155b91df6699ea448215f81ac73bd3af811",
+      "vector_count": 44,
+      "matched_3way": 44,
+      "mismatches": []
+    }
+  },
+  "suite_b": {
+    "two_qutrit_9x9_plateau_exact": {
+      "valid": true,
+      "plateau_collapsed": "true"
+    },
+    "two_qutrit_9x9_clarabel_discovery": {
+      "certified": true,
+      "solver_status": "Solved",
+      "trace_cur": "17/15"
+    },
+    "three_qubit_8x8_isotropic_exact": {
+      "valid": true,
+      "bell_fidelity": "5/8"
+    },
+    "three_qubit_8x8_clarabel_discovery": {
+      "isotropic_certified": true,
+      "bell_state_rejected": true
+    },
+    "npa_chsh_discovery_sweep": [
+      {
+        "e": "1/2",
+        "B": "2",
+        "certified": true,
+        "solver_status": "Solved",
+        "min_pivot": "1/2"
+      },
+      {
+        "e": "7/10",
+        "B": "14/5",
+        "certified": true,
+        "solver_status": "Solved",
+        "min_pivot": "1/50"
+      },
+      {
+        "e": "707/1000",
+        "B": "707/250",
+        "certified": true,
+        "solver_status": "Solved",
+        "min_pivot": "151/500000"
+      }
+    ],
+    "pr_box_rejected": true,
+    "threshold_mixing_all_equiv": true,
+    "threshold_mixing_cases": 27,
+    "paired_cluster_bootstrap_timing": {
+      "n_boot": 5000,
+      "n_clusters": 5,
+      "discovery_mean_ms": 0.4135,
+      "discovery_ci95_lo_ms": 0.1328,
+      "discovery_ci95_hi_ms": 0.8055,
+      "verify_mean_ms": 0.2335,
+      "verify_ci95_lo_ms": 0.0618,
+      "verify_ci95_hi_ms": 0.4222,
+      "delta_discovery_minus_verify_mean_ms": 0.18,
+      "delta_ci95_lo_ms": 0.0712,
+      "delta_ci95_hi_ms": 0.3837
+    }
+  },
+  "suite_c": {
+    "nonmarkov_witness_sweep": [
+      {
+        "label": "amplitude_damping_povm",
+        "valid": true,
+        "witness_lhs": "1",
+        "geo_rhs": "1",
+        "rhp_rhs": "1"
+      },
+      {
+        "label": "pauli_shifted_symmetric",
+        "valid": true,
+        "witness_lhs": "1",
+        "geo_rhs": "1",
+        "rhp_rhs": "1"
+      },
+      {
+        "label": "partial_povm",
+        "valid": true,
+        "witness_lhs": "1/2",
+        "geo_rhs": "1",
+        "rhp_rhs": "1"
+      },
+      {
+        "label": "bug5a_unnormalized_2x",
+        "valid": false,
+        "witness_lhs": "2",
+        "geo_rhs": "1",
+        "rhp_rhs": "1"
+      }
+    ],
+    "multilevel_ladder_kossakowski": {
+      "dim_complex": 4,
+      "dim_realified": 8,
+      "certified": true,
+      "min_pivot": "31/160"
+    },
+    "nonheating_boundary_regression_sweep": {
+      "n_trials": 200,
+      "noise_sigma": 0.02,
+      "raw_unphysical_rejected": 96,
+      "raw_physical_accepted": 104,
+      "unphysical_rejection_rate": 0.48,
+      "clarabel_projection_repaired_and_certified": 96,
+      "repair_success_rate": 1.0
+    }
+  },
+  "suite_d": {
+    "schema": "entanglecert-channel1-audit-v1",
+    "mode": "live_readonly_anchor",
+    "anchor_filename": "mirage.py",
+    "readonly_integrity_verified": true,
+    "anchor_sha256_prefix": "24ba9f17541e04a1",
+    "total_cases": 8,
+    "mirage_float64_false_passes": 2,
+    "entanglecert_exact_q_false_passes": 0,
+    "boundary_cliffs_caught": 2,
+    "cases": [
+      {
+        "case": "psd_boundary_neg_1e-10",
+        "kind": "psd",
+        "exact_param": "-1/10000000000",
+        "expected_feasible": false,
+        "mirage_eig_tol": 1e-09,
+        "mirage_float64_passed": true,
+        "mirage_kill_codes": [],
+        "entanglecert_exact_q_passed": false,
+        "entanglecert_reason": "exact_ldlt_negative_pivot_at_0: d=-1/10000000000, v^T M v=-1/10000000000",
+        "entanglecert_witness_quad": "-1/10000000000",
+        "boundary_cliff_caught": true
+      },
+      {
+        "case": "psd_boundary_neg_1e-8",
+        "kind": "psd",
+        "exact_param": "-1/100000000",
+        "expected_feasible": false,
+        "mirage_eig_tol": 1e-09,
+        "mirage_float64_passed": false,
+        "mirage_kill_codes": [
+          "PSD_INFEASIBLE"
+        ],
+        "entanglecert_exact_q_passed": false,
+        "entanglecert_reason": "exact_ldlt_negative_pivot_at_0: d=-1/100000000, v^T M v=-1/100000000",
+        "entanglecert_witness_quad": "-1/100000000",
+        "boundary_cliff_caught": false
+      },
+      {
+        "case": "psd_boundary_neg_1e-6",
+        "kind": "psd",
+        "exact_param": "-1/1000000",
+        "expected_feasible": false,
+        "mirage_eig_tol": 1e-09,
+        "mirage_float64_passed": false,
+        "mirage_kill_codes": [
+          "PSD_INFEASIBLE"
+        ],
+        "entanglecert_exact_q_passed": false,
+        "entanglecert_reason": "exact_ldlt_negative_pivot_at_0: d=-1/1000000, v^T M v=-1/1000000",
+        "entanglecert_witness_quad": "-1/1000000",
+        "boundary_cliff_caught": false
+      },
+      {
+        "case": "ppt_boundary_neg_1e-10",
+        "kind": "ppt",
+        "exact_param": "1/10000000000",
+        "expected_feasible": false,
+        "mirage_eig_tol": 1e-09,
+        "mirage_float64_passed": true,
+        "mirage_kill_codes": [],
+        "entanglecert_exact_q_passed": false,
+        "entanglecert_reason": "exact_ldlt_negative_pivot_at_2: d=-2500000001/12500000000000000000, v^T M v=-2500000001/12500000000000000000",
+        "entanglecert_witness_quad": "-2500000001/12500000000000000000",
+        "boundary_cliff_caught": true
+      },
+      {
+        "case": "ppt_boundary_neg_1e-8",
+        "kind": "ppt",
+        "exact_param": "1/100000000",
+        "expected_feasible": false,
+        "mirage_eig_tol": 1e-09,
+        "mirage_float64_passed": false,
+        "mirage_kill_codes": [
+          "PPT_INFEASIBLE"
+        ],
+        "entanglecert_exact_q_passed": false,
+        "entanglecert_reason": "exact_ldlt_negative_pivot_at_2: d=-25000001/1250000000000000, v^T M v=-25000001/1250000000000000",
+        "entanglecert_witness_quad": "-25000001/1250000000000000",
+        "boundary_cliff_caught": false
+      },
+      {
+        "case": "ppt_boundary_neg_1e-6",
+        "kind": "ppt",
+        "exact_param": "1/1000000",
+        "expected_feasible": false,
+        "mirage_eig_tol": 1e-09,
+        "mirage_float64_passed": false,
+        "mirage_kill_codes": [
+          "PPT_INFEASIBLE"
+        ],
+        "entanglecert_exact_q_passed": false,
+        "entanglecert_reason": "exact_ldlt_negative_pivot_at_2: d=-250001/125000000000, v^T M v=-250001/125000000000",
+        "entanglecert_witness_quad": "-250001/125000000000",
+        "boundary_cliff_caught": false
+      },
+      {
+        "case": "psd_exact_zero_control",
+        "kind": "psd",
+        "exact_param": "0",
+        "expected_feasible": true,
+        "mirage_eig_tol": 1e-09,
+        "mirage_float64_passed": true,
+        "mirage_kill_codes": [],
+        "entanglecert_exact_q_passed": true,
+        "entanglecert_reason": "ok",
+        "entanglecert_witness_quad": "none",
+        "boundary_cliff_caught": false
+      },
+      {
+        "case": "psd_strict_pos_1e-6_control",
+        "kind": "psd",
+        "exact_param": "1/1000000",
+        "expected_feasible": true,
+        "mirage_eig_tol": 1e-09,
+        "mirage_float64_passed": true,
+        "mirage_kill_codes": [],
+        "entanglecert_exact_q_passed": true,
+        "entanglecert_reason": "ok",
+        "entanglecert_witness_quad": "none",
+        "boundary_cliff_caught": false
+      }
+    ]
+  },
+  "red_team": {
+    "total_attacks": 12,
+    "blocked_attacks": 12,
+    "false_negatives": 0,
+    "false_positives": 0,
+    "attacks": [
+      {
+        "attack_id": "ATK-01",
+        "bug_class": "BUG1a",
+        "blocked": true,
+        "reason": "toroidal_mixing_insufficient: L_ij=-4/25, sq_lhs=144/625 < sq_rhs=256/625"
+      },
+      {
+        "attack_id": "ATK-02",
+        "bug_class": "BUG1b",
+        "blocked": true,
+        "reason": "doc_choi_ppt_psd_violated: B_ij^2=9/25 > A_ii*A_jj=4/25"
+      },
+      {
+        "attack_id": "ATK-03",
+        "bug_class": "BUG2a",
+        "blocked": true,
+        "reason": "werner_not_npt_or_dim2_impossible: pt_phi_eig=95/3056, swap_param=-95/382"
+      },
+      {
+        "attack_id": "ATK-04",
+        "bug_class": "BUG2b",
+        "blocked": true,
+        "reason": "two_qubit_ppt_det_violated: c^2=1/16 > p1*p2=1/64, F=5/8"
+      },
+      {
+        "attack_id": "ATK-05",
+        "bug_class": "BUG3a",
+        "blocked": true,
+        "reason": "ppt_cost_chain_not_psd_or_gap_nonzero: tr_next=10/9 > tr_cur=1"
+      },
+      {
+        "attack_id": "ATK-06",
+        "bug_class": "BUG3b",
+        "blocked": true,
+        "reason": "two_ext_monogamy_or_swap_violated: bell_fidelity=1 not in [0, 3/4]"
+      },
+      {
+        "attack_id": "ATK-07",
+        "bug_class": "BUG4a",
+        "blocked": true,
+        "reason": "npa_tsirelson_sos_refuted: B=4, B^2=16 > 8, u0^T G u0 + u1^T G u1=-4 < 0"
+      },
+      {
+        "attack_id": "ATK-08",
+        "bug_class": "BUG4b",
+        "blocked": true,
+        "reason": "threshold_mix_prob_invalid: omega=2, theta=1/4 must lie in [0, 1]"
+      },
+      {
+        "attack_id": "ATK-09",
+        "bug_class": "BUG5a",
+        "blocked": true,
+        "reason": "nonmarkov_witness_unnormalized_or_unsound: w=(2,0) outside [0,1]"
+      },
+      {
+        "attack_id": "ATK-10",
+        "bug_class": "BUG5b",
+        "blocked": true,
+        "reason": "kossakowski_not_psd: g1=1/5, gp=-1/100, gphi=2/5, kossakowski_quad=-1/50, ldlt=exact_ldlt_negative_pivot_at_3: d=-2/95, v^T M v=-2/95"
+      },
+      {
+        "attack_id": "ATK-11",
+        "bug_class": "NonHermitian_FloatMirage_AlmostOptimal",
+        "blocked": true,
+        "reason": "hermitian_or_exact_ldlt_or_finite_fail: non-Hermitian matrix rejected | kossakowski_not_psd: exact_ldlt_negative_pivot_at_0: d=-7737125245533627/77371252455336267181195264, v^T M v=-7737125245533627/77371252455336267181195264 | hermitian_or_exact_ldlt_or_finite_fail: Clarabel status rejected (ALMOST_OPTIMAL)"
+      },
+      {
+        "attack_id": "ATK-12",
+        "bug_class": "TamperedReceipt_UnknownSchemaKey",
+        "blocked": true,
+        "reason": "sha256_or_strict_schema_breach: digest mismatch | sha256_or_strict_schema_breach: EntanglePipeline: unknown schema keys rejected: ['unknown_injected_key']"
+      }
+    ]
+  }
+}
